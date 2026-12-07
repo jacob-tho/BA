@@ -278,7 +278,6 @@ Throughout the proofs, measures are considered on $\mathbb{R}^n$. This allows us
 		|\gamma'|(t) := \lim_{h\to0}\frac{d(\gamma(t+h),\gamma(t))}{|h|}.\label{eq:metric_derivative}
 	\end{equation}	
 \end{definition}
-%TODO Referenz
 For absolutely continuous curves, the metric derivative exists for almost every $t$ and is the smallest admissible function $g$ in \eqref{eq:ac_curve}. The following estimate will be used repeatedly.
 
 \begin{lemma}[Length Estimate]
@@ -540,7 +539,7 @@ This proves that $(\mu_t,v_t)$ satisfies the continuity equation. To obtain the 
 $$
 \lVert v_t\rVert_{L^2(\mu_t)}\leq|\mu'|(t)
 $$
-for almost every $t$ can be seen by a lower semicontinuity argument on a arbitrary time intervals $(a,b)\subset(0,1)$ and using the local discrete energy estimate yields the corresponding integral inequality on $(a,b)$. The desired pointwise estimate then follows from the Lebesgue differentiation theorem. %TODO local discrete energy estimate
+for almost every $t$ can be seen by a lower semicontinuity argument on a arbitrary time intervals $(a,b)\subset(0,1)$ and using the local discrete energy estimate yields the corresponding integral inequality on $(a,b)$. The desired pointwise estimate then follows from the Lebesgue differentiation theorem. 
 \end{proof}
 For the converse direction, we start with a solution of the continuity equation and show that its kinetic energy controls the metric speed of the measure curve. Since the velocity field does not need to be sufficiently regular to define trajectories, we first regularize the pair consisting of the measure and its flux.
 
@@ -764,14 +763,13 @@ $$
 %$$
 %\nabla_{t,x}\varphi = q.
 %$$
-%TODO So explizit machen? Wo steht der Constraint?
 For a parameter $r>0$, define
 \begin{equation}
 	\label{eq:alg2}
 	\mathcal{L}_r(\varphi,q,z) := F(q)-G(\varphi) + \langle z,\nabla_{t,x}\varphi - q\rangle + \frac r2\|\nabla_{t,x}\varphi - q\|^2
 \end{equation}
 Starting from $q^0$ and $z^0$, ALG2 alternates minimization with respect to $\varphi$ and $q$, followed by a multiplier update. We now derive these three steps.
-\paragraph{Step A: update of $\varphi$.}
+\paragraph{Step A: Update of $\varphi$.}
 For fixed $q^k,z^k$, define
 $$
 L^k(\varphi):= -G(\varphi) + \langle z^k,\nabla_{t,x}\varphi - q^k\rangle + \frac r2\|\nabla_{t,x}\varphi - q^k\|^2.
@@ -836,7 +834,7 @@ $$
 $$
 with the corresponding boundary conditions.
 
-\paragraph{Step B: update of $q$.}
+\paragraph{Step B: Update of $q$.}
 For fixed $\varphi^{k+1}$ and $z^k$, all terms depending on $q$ in \eqref{eq:alg2} give
 $$
 q^{k+1}\in\operatorname*{arg\,\min}_q\left\{F(q)+\frac r2\left\|q-\left(\nabla_{t,x}\varphi^{k+1}+\frac{z^k}{r}\right)\right\|^2\right\}.
@@ -878,7 +876,7 @@ $$
 \left(\alpha-\frac\lambda2,\frac{2\beta}{2+\lambda}\right).
 $$
 
-\paragraph{Step C: multiplier update.}
+\paragraph{Step C: Update of Lagrange-Multiplier.}
 Unlike the preceding two steps, the variable $z$ is maximized in the saddle-point formulation. The remaining step is therefore an ascent step for the Lagrange multiplier $z= (\rho,J)$:
 \begin{equation}
 	z^{k+1}=z^k+r\left(\nabla_{t,x}\varphi^{k+1}-q^{k+1}\right).
@@ -901,8 +899,6 @@ Unlike the preceding two steps, the variable $z$ is maximized in the saddle-poin
 		$q^{k+1}(t,x)\gets\operatorname*{arg\,min}_{q\in K} |q-p^{k+1}(t,x)|^2$
 		\Statex \hspace{1em}
 		for a.e. $(t,x)\in (0,1)\times\Omega$, using Step B.
-		%\State $q^{k+1}(t,x)\gets P_K(p^{k+1}(t,x))$
-        %       for all space-time degrees of freedom 
         \State $z^{k+1}\gets z^k+r(\nabla_{t,x}\varphi^{k+1}-q^{k+1})$
         \State $R^{k+1}\gets\|\nabla_{t,x}\varphi^{k+1}-q^{k+1}\|$
         \If{$R^{k+1}<\mathrm{tol}$}
