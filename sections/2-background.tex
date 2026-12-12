@@ -7,7 +7,7 @@ introduce the main definitions and results from
 these areas that will be used throughout this thesis.
 
 \subsection{Foundations of Measure Theory}
-We begin by recalling some basic notions from measure theory, which will be used to formulate the optimal transport problem in a measure-theoretic setting. The presentation of the following results is mainly based on \cite{Folland} 
+We begin by recalling some basic notions from measure theory, which will be used to formulate the optimal transport problem in a measure-theoretic setting. The presentation of the following results is mainly based on \cite{Folland}. 
 \begin{definition}[$\sigma$-Algebra]
 	Let $X$ be a set. A family $\mathcal{A}\subset \mathcal{P}(X)$ is called a \emph{$\sigma$-algebra} on $X$ if%We call $\mathcal{A}$ a \textbf{$\sigma$-algebra} over $X$ if it satisfies
 	\begin{enumerate}
@@ -234,12 +234,12 @@ $\mu,\nu\in\mathscr{P}(X)$ and
 $\lambda\in[0,1]$,
 \[
     \lambda\mu+(1-\lambda)\nu
-    \in\mathcal{P}(X).
+    \in\mathscr{P}(X).
 \]
 
 Vector-valued measures are useful for describing transport fluxes. In particular, if $X\subseteq \mathbb{R}^n$ and $J\in L^1(X; \mathbb{R}^m)$, then $J$ induces a vector-valued measure by
 $$
-J(A):)\int_A J(x)\,\mathrm dx,\qquad A\in\mathcal{B}(X).
+J(A):=\int_A J(x)\,\mathrm dx,\qquad A\in\mathcal{B}(X).
 $$
 
 \subsection{Foundations of Functional Analysis}
@@ -248,7 +248,7 @@ We now introduce the functional analytic concepts required
 to study convergence, compactness and weak formulations of
 partial differential equations. These notions provide the
 basis for the variational formulation of the optimal
-transport problem. The presentation of the following results is mainly based on \cite{Alt}
+transport problem. The presentation of the following results is mainly based on \cite{Alt}.
 
 
 \begin{definition}[Normed, Banach and Hilbert Spaces]
@@ -353,9 +353,9 @@ separable metric.
 
 \begin{definition}[Narrow Convergence]
     A sequence $(\mu_n)_{n\in\mathbb{N}}$
-    of probability measures in $\mathcal{P}(X)$
+    of probability measures in $\mathscr{P}(X)$
     is said to converge \emph{narrowly} to
-    $\mu\in\mathcal{P}(X)$ if
+    $\mu\in\mathscr{P}(X)$ if
     \[
         \int_X\varphi\,\mathrm{d}\mu_n
         \longrightarrow
@@ -384,7 +384,7 @@ weak-* convergence in the dual space
 $\mathcal{M}(X)=C_0(X)^*$.
 
 \begin{definition}[Tightness]
-    A family $\mathcal{K}\subseteq\mathcal{P}(X)$
+    A family $\mathcal{K}\subseteq\mathscr{P}(X)$
     is called \emph{tight} if for every
     $\varepsilon>0$ there exists a compact
     set $K_\varepsilon\subseteq X$ such that
@@ -398,7 +398,7 @@ $\mathcal{M}(X)=C_0(X)^*$.
 
 \begin{theorem}[Prokhorov's Theorem]
     Let $X$ be a Polish space. A family
-    $\mathcal{K}\subseteq\mathcal{P}(X)$
+    $\mathcal{K}\subseteq\mathscr{P}(X)$
     is relatively compact with respect to
     narrow convergence if and only if
     $\mathcal{K}$ is tight.
@@ -407,7 +407,7 @@ $\mathcal{M}(X)=C_0(X)^*$.
 An important consequence of narrow convergence
 is the following lower semicontinuity property.
 \begin{theorem}[Lower Semicontinuity]
-    Let $\mu_n,\mu\in\mathcal{P}(X)$ with
+    Let $\mu_n,\mu\in\mathscr{P}(X)$ with
     $\mu_n$ converging narrowly to $\mu$.
     Then, for every lower semicontinuous
     function $\varphi:X\to[0,\infty]$,
@@ -459,14 +459,14 @@ inner product
 \]
 \begin{definition}[Weak Derivative]
     Let $u\in L^1_{\mathrm{loc}}(\Omega)$.
-    A function $D_i u\in L^1_{\mathrm{loc}}(\Omega)$
+    A function $\partial_i u\in L^1_{\mathrm{loc}}(\Omega)$
     is called the \emph{weak derivative}
     of $u$ with respect to $x_i$ if
     \[
         \int_\Omega u\,\partial_i\varphi
         \,\mathrm{d}x
         =
-        -\int_\Omega D_i u\varphi
+        -\int_\Omega \partial_i u\varphi
         \,\mathrm{d}x
     \]
     for all $\varphi\in C_c^\infty(\Omega)$.
@@ -552,7 +552,7 @@ convex duality and the characterization of solutions
 through saddle points and Lagrange multipliers.
 The direct method of the calculus of variations
 provides a fundamental approach to establishing
-the existence of minimizers. The presentation of the following results is mainly based on \cite{rockafellar} %TODO checken, ob die Notation so überhaupt übereinstimmt
+the existence of minimizers. The presentation of the following results is mainly based on \cite{rockafellar}. 
 
 \begin{definition}[Proper Functionals]
 	A functional $F:V\to(-\infty,\infty]$ is called \emph{proper} if its effective domain 

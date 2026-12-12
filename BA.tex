@@ -6,7 +6,7 @@ right=55pt
 ]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath, mathrsfs, amssymb, amsthm, graphicx, mathtools} %
+\usepackage{amsmath, mathrsfs, amssymb, amsthm, graphicx, mathtools, hyperref} %
 \usepackage{algpseudocode, algorithm}
 \newtheorem{theorem}{Theorem} 
 \newtheorem{lemma}[theorem]{Lemma} 
@@ -21,13 +21,13 @@ right=55pt
 \sup_{\raisebox{0cm}[\height][\depth]{$\scriptstyle #1$}}  \inf_{\raisebox{-0.11cm}{$\scriptstyle #2$}}
 }
 
-%\hypersetup{
-%    colorlinks,
-%    citecolor=black,
-%    filecolor=black,
-%    linkcolor=black,
-%    urlcolor=black
-%}
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black
+}
 \usepackage[citestyle=alphabetic,
   bibstyle=alphabetic,
   backend=bibtex,
@@ -44,6 +44,7 @@ right=55pt
 \usepackage[english]{babel}
 \usepackage{csquotes}
 \usepackage{microtype}
+\usepackage{tikz}
 
 \MakeOuterQuote{"}
 \setlength\parindent{0pt}
@@ -59,11 +60,22 @@ right=55pt
 \newpage
 
 \input{sections/1-motivation}
+\newpage
 \input{sections/2-background}
+\newpage
 \input{sections/3-DOT}
+\newpage
 \input{sections/4-data_fiting}
+\newpage
 \input{sections/5-numeric}
-
+\newpage
+\input{sections/6-AI}
+\newpage
+\defbibheading{bibintoc}[Literature]{
+                                    \section*{#1}
+                                    \addcontentsline{toc}{section}{#1}
+                                    }
+\printbibliography[heading=bibintoc]
 
 
 \end{document}

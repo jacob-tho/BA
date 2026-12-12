@@ -16,5 +16,135 @@
   {}
 \endgroup
 
-\datalist[entry]{none/global//global/global/global}\enddatalist
+\datalist[entry]{none/global//global/global/global}
+  \entry{Folland}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=FGB}{%
+         family={Folland},
+         familyi={F\bibinitperiod},
+         given={Gerald\bibnamedelima B.},
+         giveni={G\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FGB1}
+    \strng{fullhash}{FGB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Fol99}
+    \field{title}{Real Analysis: Modern Techniques and Their Applications}
+    \field{year}{1999}
+  \endentry
+
+  \entry{Alt}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=AHW}{%
+         family={Alt},
+         familyi={A\bibinitperiod},
+         given={Hans\bibnamedelima Wilhelm},
+         giveni={H\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AHW1}
+    \strng{fullhash}{AHW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Alt99}
+    \field{title}{Lineare Funktionalanalysis}
+    \field{year}{1999}
+  \endentry
+
+  \entry{rockafellar}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=RRT}{%
+         family={Rockafellar},
+         familyi={R\bibinitperiod},
+         given={Ralph\bibnamedelima Tyrell},
+         giveni={R\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RRT1}
+    \strng{fullhash}{RRT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Roc70}
+    \field{title}{Convex Analysis}
+    \field{year}{1970}
+  \endentry
+
+  \entry{BB2000}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=BJDBY}{%
+         family={Benamou Jean-David;\bibnamedelima Brenier},
+         familyi={B\bibinitperiod\bibinitdelim J\bibinithyphendelim D\bibinitperiod\bibinitdelim B\bibinitperiod},
+         given={Yann},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BJDBY1}
+    \strng{fullhash}{BJDBY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{BJDB00}
+    \field{title}{A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem}
+    \field{year}{2000}
+  \endentry
+
+  \entry{Santambrogio2015}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=SF}{%
+         family={Santambrogio},
+         familyi={S\bibinitperiod},
+         given={Filippo},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SF1}
+    \strng{fullhash}{SF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{San15}
+    \field{title}{Optimal Transport for Applied Mathematicians}
+    \field{year}{2015}
+  \endentry
+
+  \entry{AmbrosioSavare2007}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=AGLS}{%
+         family={Ambrosio},
+         familyi={A\bibinitperiod},
+         suffix={Luigi;\bibnamedelima Savaré},
+         suffixi={L\bibinitperiod\bibinitdelim S\bibinitperiod},
+         given={Giuseppe},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ALSG1}
+    \strng{fullhash}{ALSG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Amb07}
+    \field{title}{Gradient Flows}
+    \field{year}{2007}
+  \endentry
+
+  \entry{Osher}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=LPOSWY}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         suffix={Wuchen;\bibnamedelima Yin},
+         suffixi={W\bibinitperiod\bibinitdelim Y\bibinitperiod},
+         given={Penghang; Osher\bibnamedelima Stanley},
+         giveni={P\bibinitperiod\bibinitdelim O\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LWYPOS1}
+    \strng{fullhash}{LWYPOS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Li18}
+    \field{title}{Computations of Optimal Transport Distance with Fisher Information Regularization}
+    \field{year}{2018}
+  \endentry
+\enddatalist
 \endinput

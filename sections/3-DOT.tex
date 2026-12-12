@@ -2,22 +2,22 @@
 \section{Optimal Transport Theory}
 \label{sec:ot}
 
-In this chapter we lay out the framework in which our mathematical model is presented. We introduce the concept of optimal transport, first the static formulation of Monge-Kantorovich and in combination with the continuity equation the dynamical formulation that is then presented through the lens of the Benamou-Brenier formulation. The goal then is to establish a result on the equivalence of solutions and also introduce a version of the ALG2 algorithm presented in (BB). This helps us understand the approach used to solve the modified variational problem in the next chapter.
+In this chapter we lay out the framework in which our mathematical model is presented. We introduce the concept of optimal transport, first the static formulation of Monge-Kantorovich and in combination with the continuity equation the dynamical formulation that is then presented through the lens of the Benamou-Brenier formulation. The goal then is to establish a result on the equivalence of solutions and also introduce a version of the ALG2 algorithm presented in \cite{BB2000}. This helps us understand the approach used to solve the modified variational problem in the next chapter.
 \subsection{Static Optimal Transport}
-The central question of the problem was proposed by Gaspard Monge in 1781. Given a pile of dirt and an equally sized hole, how can it be filled "optimally" (Tikz Grafik einfügen). This raises questions such as what optimal means in that context and also if the problem can even be solved. 
+The central question of the problem was proposed by Gaspard Monge in 1781. Given a pile of dirt and an equally sized hole, how can it be filled "optimally". This raises questions such as what optimal means in that context and also if the problem can even be solved. 
 \begin{definition}[Monge-Problem]
 	Let $\mu\in \mathscr{P}(X)$ and $\nu\in\mathscr{P}(Y)$ be two probability measures and $c:X\times Y\to[0,\infty]$ a continuous or lower semicontinuous \textit{cost function}. The \textbf{Monge problem} is to find a measurable map $T:X\to Y$ that minimizes the total transportation cost
 	\begin{equation}\tag{MP}\label{eq:MP}
 		\inf\left\{\int_X c(x,T(x))\, \mathrm{d}\mu(x)\ \middle|\ T_\#\mu = \nu\right\}.
 	\end{equation}
 \end{definition}
-This initial definition allows for an intuitive interpretation of the problem, however it inherently comes with the problem that a solution may not exist.
+By $T_\#\mu(A)= \mu(T^{-1}(A))$ we denote the push-forward of $\mu$ under $T$. This initial definition allows for an intuitive interpretation of the problem, however it inherently comes with the problem that a solution may not exist.
 \begin{example}
 	Consider the case $X=Y=\mathbb{R}$ and $c(x,y) = |x-y|^2$, where
 	$$
 	\mu = \delta_0,\quad \nu = \frac{1}{2}\delta_{-1} + \frac{1}{2}\delta_1.
 	$$
-	A map $T$ solving \eqref{eq:MP} does not exist, since mass concentrated at a single point cannot be split and sent to multiple locations to match $\nu$.
+	A map $T$ solving \eqref{eq:MP} does not exist in this case, since mass concentrated at a single point cannot be split and sent to multiple locations to match $\nu$.
 \end{example}
 
 Another issue may be that even if a transport map exists, it may not be unique, if we do not allow for additional assumptions on the cost function and underlying measures. These potential problems motivate a \textit{relaxation}, that is, rather than seeking a \textit{transport map} we allow \textit{transport plans}, which are measures on the product space $X\times Y$ that have correct marginals. This idea was introduced by Leonid Kantorovich about 150 years later and is foundational to the modern theory of optimal transport. First we define the concept of a coupling, which formalizes the restriction on the marginals.
@@ -137,7 +137,7 @@ which implies that $\overline{\gamma}$ is a minimizer.
 \label{sec:dynamical_ot}
 The static formulation of optimal transport determines how mass is redistributed between two fixed measures, but does not describe its evolution in time. We now introduce particle trajectories, derive the continuity equation and motivate the quadratic density-flux formulation of Benamou and Brenier ~\cite{BB2000}. This section provides a formal derivation for sufficiently regular densities and flows; the rigorous equivalence for measure-valued curves is established in Section~\ref{sec:equivalence_ot}. %The dynamical formulation however looks at a family of densities and a respective flux, linked by a conservation law. We first motivate this formluation for regular flows and subsequently introduce the weak formulation used in the following sections.
 
-Throughout this section, let $\Omega\subset \mathbb{R}^n$ be a bounded, convex domain with Lipschitz boundary and let $\rho_0,\rho_1\in L^1(\Omega)$ be probability densities, representing the initial and final densities associated with $\mu$ and $\nu$, respectively. This means that
+Throughout this section, let $\Omega\subset \mathbb{R}^n$ be a bounded, convex domain with Lipschitz boundary and let $\rho_0,\rho_1\in L^2(\Omega)$ be probability densities, representing the initial and final densities associated with $\mu$ and $\nu$, respectively. This means that
 $$
 \mu(A) = \int_A\rho_0(x)\,\mathrm{d}x,\quad\nu(A)=\int_A\rho_1(x)\,\mathrm{d}x
 $$
@@ -229,7 +229,7 @@ This shows, under the stated assumptions, that the lower bound in \eqref{eq:wass
 		W_2^2(\mu,\nu) &= \inf_{(\rho,v)}
 		\int_0^1\int_\Omega\rho_t(x)|v_t(x)|^2\,\mathrm{d}x\,\mathrm{d}t,\\
 											 &\text{s.t.}\begin{cases}\partial_t\rho_t + \nabla\cdot(\rho_tv_t)=0,\\
-												 (\rho_t,v_t)\cdot n=0\quad\text{on }(0,1)\times\partial\Omega,\\
+												 (\rho_tv_t)\cdot n=0\quad\text{on }(0,1)\times\partial\Omega,\\
 						\rho_{t=0}=\rho_0,\\
 						\rho_{t=1}=\rho_1.\end{cases}
 	\end{aligned}
@@ -456,7 +456,7 @@ Let $\varphi\in C_c^\infty((0,1)\times \mathbb{R}^n$. On each interval, the push
 \end{align*}
 Since $\varphi$ is compactly supported, the derivatives are bounded and the endpoints for every derivative and since $v^{i,k}$ is integrable, differentiation under the integral is well-defined. Thus,
 $$
-\int_0^1\int_{\mathbb{R}^n}(\partial_t\phi+\nabla_x\phi\cdot v_t^k)\,\mathrm d\mu_t^k\,\mathrm dt=0.
+\int_0^1\int_{\mathbb{R}^n}(\partial_t\varphi+\nabla_x\varphi\cdot v_t^k)\,\mathrm d\mu_t^k\,\mathrm dt=0.
 $$
 For the upper bound of the velocity, we use for $t\in(t_i,t_{i+1})$ the optimality of the transport map $T^{i,k}$, \eqref{eq:mollifier-contraction} and Lemma~\ref{lem:metric_length} to obtain
 \begin{align*}
@@ -576,7 +576,7 @@ For the converse direction, we start with a solution of the continuity equation 
 
     For the last assertion, we consider the coupling
     obtained by pushing forward
-	$\mu_t\otimes(\eta^\varepsilon\mathcal L^n)$, where $\eta^\varepsilon\mathcal{L}$ denotes the probability measure with density $\eta^\varepsilon$ with respect to the Lebesgue measure, under the map $(x,z)\mapsto(x,x+z)$.
+	$\mu_t\otimes(\eta^\varepsilon\mathcal L^n)$, where $\eta^\varepsilon\mathcal{L}^n$ denotes the probability measure with density $\eta^\varepsilon$ with respect to the Lebesgue measure, under the map $(x,z)\mapsto(x,x+z)$.
     This gives
 	$$
         W_2^2(\mu_t^\varepsilon,\mu_t)\leq\int_{\mathbb{R}^n}|z|^2\eta^\varepsilon(z)\,\mathrm dz=\varepsilon^2m_2(\eta),
@@ -614,7 +614,7 @@ For the converse direction, we start with a solution of the continuity equation 
 For the third line we used the differential equation defining $T_t$, in the inequality afterwards we applied Cauchy-Schwarz. The final inequality is the estimate of Lemma~\ref{lem:ce-regularization}. By the triangle inequality and the convergence in that lemma, we have
 \begin{align*}
 	W_2(\mu_s,\mu_t)&\leq2\varepsilon\sqrt{m_2(\eta)}+\left((t-s)\int_s^t \lVert v_t\rVert_{L^2(\mu_r)}^2\,\mathrm dr\right)^{\frac{1}{2}}\\
-					&\overset{\varepsilon\to0}{\longrightarrow} (t-s)\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}^2\,\mathrm dr.
+					&\overset{\varepsilon\to0}{\longrightarrow} \left((t-s)\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}^2\,\mathrm dr\right)^{\frac{1}{2}}.
 \end{align*}
 Before taking a difference quotient, we establish absolute continuity of the measure curve, so that the metric derivative exists almost everywhere. For this purpose, we use the Minkowski inequality for the estimate
 \begin{align*}
@@ -626,7 +626,7 @@ Before taking a difference quotient, we establish absolute continuity of the mea
 For fixed $s,t$, the triangle inequality and the last assertion of Lemma~\ref{lem:ce-regularization} bound the error between the regularized and original distances by $2\varepsilon\sqrt{m_2(\eta)}$. Taking the limit and letting $\varepsilon$ go to zero for fixed times, we obtain 
 \begin{equation}
 	\label{eq:ce-distance}
-	W_2(\mu_s,\mu_t)\leq\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}\,\mathrm dr.
+	W_2^2(\mu_s,\mu_t)\leq\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}\,\mathrm dr.
 \end{equation}
 Since $r\mapsto \lVert v_r\rVert_{L^2(\mu_r)}$ belongs to $L^2(0,1)$, this is the defining inequality of an $AC^2$ curve in the Wasserstein space. Consequently, the metric derivative exists for almost every $t$. By \eqref{eq:ce-distance} and Cauchy-Schwarz, for $h>0$ with $t+h\leq 1$, we obtain
 $$
@@ -735,19 +735,19 @@ z:=\begin{pmatrix}
 \rho\\J
 \end{pmatrix}\in ,\qquad q:= \begin{pmatrix}
 a\\b
-\end{pmatrix},\qquad \langle z,q\rangle := \int_0^1\int_\Omega z\cdot q\,\mathrm dx\,\mathrm dt,
+\end{pmatrix},\qquad \langle z,q\rangle := \int_0^1\int_\Omega z\cdot q\,\mathrm dx\,\mathrm dt, \quad \lVert u\rVert^2 = \langle u,u\rangle,
 $$
-where $z,q\in L^2((0,1)\times\Omega;\mathbb{R}^{n+1})$.
+where $z,q\in L^2((0,1)\times\Omega;\mathbb{R}^{n+1})$. Additionally, $|\cdot|$ denotes the Euclidean norm.
 
 In contrast to the original paper, we use $z$ instead of $\mu$ to avoid confusion with the probability measures considered in the preceding sections. Define the indicator functional
 $$
-F(q) := \begin{cases} 0,&q\in K\text{ for a.e. }(t,x)\in (0,1)\times\Omega,\\
+\iota(q) := \begin{cases} 0,&q\in K\text{ for a.e. }(t,x)\in (0,1)\times\Omega,\\
 	+\infty,&\text{otherwise}.
 \end{cases}
 $$
 Using the representations established in Section~2.3, we can write
 $$
-\int_0^1\int_{\mathbb{R}^n} \frac{|J|^2}{2\rho}\,\mathrm dx\,\mathrm dt = \sup_q\langle z,q\rangle-F(q)\}.
+\int_0^1\int_{\mathbb{R}^n} \frac{|J|^2}{2\rho}\,\mathrm dx\,\mathrm dt = \sup_q\langle z,q\rangle-\iota(q)\}.
 $$
 Furthermore, the remaining terms in the original Lagrangian can be written as 
 $$
@@ -756,7 +756,7 @@ $$
 Substituting both identities and negating the terms to have an $\mathrm{inf},\mathrm{sup}$ exchange yields
 
 $$
--\infsup{(\rho,J)}{\varphi} \mathcal{L}(\varphi,\rho,J) = \supinf{z}{(\varphi,q)} F(q) - G(\varphi) + \langle z,\nabla_{t,x}\varphi-q\rangle
+-\infsup{(\rho,J)}{\varphi} \mathcal{L}(\varphi,\rho,J) = \supinf{z}{(\varphi,q)} \iota(q) - G(\varphi) + \langle z,\nabla_{t,x}\varphi-q\rangle
 %\inf_{(\rho,J)}\sup_\varphi \mathcal{L}(\varphi,\rho,J) = \sup_z\inf_{(\varphi,q)} F(q) + G(\varphi) + \langle z,\nabla_{t,x}\varphi-q\rangle
 $$
 %In this newly obtained formulation, $(\varphi,q)$ are the primal variables and $z$ acts as the Lagrange multiplier associated with the constraint
@@ -766,7 +766,7 @@ $$
 For a parameter $r>0$, define
 \begin{equation}
 	\label{eq:alg2}
-	\mathcal{L}_r(\varphi,q,z) := F(q)-G(\varphi) + \langle z,\nabla_{t,x}\varphi - q\rangle + \frac r2\|\nabla_{t,x}\varphi - q\|^2
+	\mathcal{L}_r(\varphi,q,z) := \iota(q)-G(\varphi) + \langle z,\nabla_{t,x}\varphi - q\rangle + \frac r2\|\nabla_{t,x}\varphi - q\|^2
 \end{equation}
 Starting from $q^0$ and $z^0$, ALG2 alternates minimization with respect to $\varphi$ and $q$, followed by a multiplier update. We now derive these three steps.
 \paragraph{Step A: Update of $\varphi$.}
@@ -776,7 +776,7 @@ L^k(\varphi):= -G(\varphi) + \langle z^k,\nabla_{t,x}\varphi - q^k\rangle + \fra
 $$
 We aim to find a solution for the expression
 $$
-\operatorname*{arg\,\min}_\varphi \mathcal{L}_r(\varphi,q^{n-1},z) = \operatorname*{arg\,\min}_\varphi L^k(\varphi).
+\operatorname*{arg\,\min}_\varphi \mathcal{L}_r(\varphi,q^{k-1},z) = \operatorname*{arg\,\min}_\varphi L^k(\varphi).
 $$
 For a test direction $\psi$, its first variation is
 \begin{align*}
@@ -837,7 +837,7 @@ with the corresponding boundary conditions.
 \paragraph{Step B: Update of $q$.}
 For fixed $\varphi^{k+1}$ and $z^k$, all terms depending on $q$ in \eqref{eq:alg2} give
 $$
-q^{k+1}\in\operatorname*{arg\,\min}_q\left\{F(q)+\frac r2\left\|q-\left(\nabla_{t,x}\varphi^{k+1}+\frac{z^k}{r}\right)\right\|^2\right\}.
+q^{k+1}\in\operatorname*{arg\,\min}_q\left\{\iota(q)+\frac r2\left\|q-\left(\nabla_{t,x}\varphi^{k+1}+\frac{z^k}{r}\right)\right\|^2\right\}.
 $$
 At each space-time point, write
 $$
@@ -869,9 +869,9 @@ h'(\lambda) = -\frac12-\frac{4|\beta|^2}{(2+\lambda)^3}<0,
 $$
 $H$ is strictly decreasing. In the active case $H(0) = \alpha+\frac{|\beta|^2}{2}>0$, while $H(\lambda)\to-\infty$ as $\lambda\to\infty$. Hence there exists exactly one positive solution. It can be computed by using Newton's method,
 $$
-\lambda_{j+1}=\lambda_j-\frac{H(\lambda_j)}{H'(\lambda_j)},
+\lambda_{k+1}=\lambda_j-\frac{H(\lambda_k)}{H'(\lambda_k)},
 $$
-and in the implementation ensuring $\lambda_j\geq 0$. The projected point for $(a,b)$ is given by
+and in the implementation ensuring $\lambda_k\geq 0$. The projected point for $(a,b)$ is given by
 $$
 \left(\alpha-\frac\lambda2,\frac{2\beta}{2+\lambda}\right).
 $$
@@ -900,8 +900,8 @@ Unlike the preceding two steps, the variable $z$ is maximized in the saddle-poin
 		\Statex \hspace{1em}
 		for a.e. $(t,x)\in (0,1)\times\Omega$, using Step B.
         \State $z^{k+1}\gets z^k+r(\nabla_{t,x}\varphi^{k+1}-q^{k+1})$
-        \State $R^{k+1}\gets\|\nabla_{t,x}\varphi^{k+1}-q^{k+1}\|$
-        \If{$R^{k+1}<\mathrm{tol}$}
+		\State $err_{ALG}^{k+1}\gets\|\nabla_{t,x}\varphi^{k+1}-q^{k+1}\|$
+		\If{$err_{ALG}^{k+1}<\mathrm{tol}$}
             \State \textbf{break}
         \EndIf
     \EndFor
