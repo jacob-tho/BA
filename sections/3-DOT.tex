@@ -7,9 +7,9 @@ In this chapter we lay out the framework in which our mathematical model is pres
 The central question of the problem was proposed by Gaspard Monge in 1781. Given a pile of dirt and an equally sized hole, how can it be filled "optimally". This raises questions such as what optimal means in that context and also if the problem can even be solved. 
 \begin{definition}[Monge-Problem]
 	Let $\mu\in \mathscr{P}(X)$ and $\nu\in\mathscr{P}(Y)$ be two probability measures and $c:X\times Y\to[0,\infty]$ a continuous or lower semicontinuous \textit{cost function}. The \textbf{Monge problem} is to find a measurable map $T:X\to Y$ that minimizes the total transportation cost
-	\begin{equation}\tag{MP}\label{eq:MP}
+	\begin{equation*}\tag{MP}\label{eq:MP}
 		\inf\left\{\int_X c(x,T(x))\, \mathrm{d}\mu(x)\ \middle|\ T_\#\mu = \nu\right\}.
-	\end{equation}
+	\end{equation*}
 \end{definition}
 By $T_\#\mu(A)= \mu(T^{-1}(A))$ we denote the push-forward of $\mu$ under $T$. This initial definition allows for an intuitive interpretation of the problem, however it inherently comes with the problem that a solution may not exist.
 \begin{example}
@@ -135,7 +135,7 @@ which implies that $\overline{\gamma}$ is a minimizer.
 
 \subsection{Dynamical Optimal Transport}
 \label{sec:dynamical_ot}
-The static formulation of optimal transport determines how mass is redistributed between two fixed measures, but does not describe its evolution in time. We now introduce particle trajectories, derive the continuity equation and motivate the quadratic density-flux formulation of Benamou and Brenier ~\cite{BB2000}. This section provides a formal derivation for sufficiently regular densities and flows; the rigorous equivalence for measure-valued curves is established in Section~\ref{sec:equivalence_ot}. %The dynamical formulation however looks at a family of densities and a respective flux, linked by a conservation law. We first motivate this formluation for regular flows and subsequently introduce the weak formulation used in the following sections.
+The static formulation of optimal transport determines how mass is redistributed between two fixed measures, but does not describe its evolution in time. We now introduce particle trajectories, derive the continuity equation and motivate the quadratic density-flux formulation of Benamou and Brenier~\cite{BB2000}. This section provides a formal derivation for sufficiently regular densities and flows; the rigorous equivalence for measure-valued curves is established in Section~\ref{sec:equivalence_ot}. %The dynamical formulation however looks at a family of densities and a respective flux, linked by a conservation law. We first motivate this formluation for regular flows and subsequently introduce the weak formulation used in the following sections.
 
 Throughout this section, let $\Omega\subset \mathbb{R}^n$ be a bounded, convex domain with Lipschitz boundary and let $\rho_0,\rho_1\in L^2(\Omega)$ be probability densities, representing the initial and final densities associated with $\mu$ and $\nu$, respectively. This means that
 $$
@@ -156,7 +156,8 @@ with prescribed initial and final densities $\rho_{t=0}=\rho_0$ and $\rho_{t=1} 
 		W_2(\mu,\nu) := \inf\left\{\left(\int_{\mathbb{R}^n\times \mathbb{R}^n} |x-y|^2\,\mathrm{d}\gamma(x,y)\right)^{\frac{1}{2}}\middle|\gamma\in\Gamma(\mu,\nu)\right\}.
 	\end{align*}
 \end{definition}
-The function $W_2$ defines a metric on $\mathscr{P}_2(\mathbb{R}^n)$ and unlike the total variation norm, it takes into account the spatial distance over which mass is transported. Since $\Omega$ is bounded, the endpoint measures $\mu_0=\mu$ and $\mu_1=\nu$ have finite second moments.
+The function $W_2$ defines a metric on $\mathscr{P}_2(\mathbb{R}^n)$ %TODO Cite Santambrogio 
+and unlike the total variation norm, it takes into account the spatial distance over which mass is transported. Since $\Omega$ is bounded, the endpoint measures $\mu_0=\mu$ and $\mu_1=\nu$ have finite second moments.
 
 To describe a time-dependent transport, consider a sufficiently regular velocity field $v:[0,1]\times \Omega\to \mathbb{R}^n$. To understand the relationship between the density and the velocity field, we first consider a sufficiently regular flow of particles.
 
@@ -223,7 +224,7 @@ Consequently,
 	\int_0^1\int_\Omega\rho_t(y)|v_t(y)|^2\,\mathrm{d}y\,\mathrm{d}t&=\int_0^1\int_\Omega |T(x)-x|^2\rho_0(x)\,\mathrm{d}x\,\mathrm{d}t\\
 	&=\int_\Omega |T(x)-x|^2\rho_0(x)\,\mathrm{d}x=W_2^2(\mu,\nu).
 \end{align*}
-This shows, under the stated assumptions, that the lower bound in \eqref{eq:wasserstein_bound} can be attained by transporting particles along straight lines with constant velocity. These considerations motivate the \emph{dynamical formulation of optimal transport}
+This shows, under the stated assumptions, that the lower bound in \eqref{eq:wasserstein_bound} can be attained by transporting particles along straight lines with constant velocity. These considerations motivate the \emph{dynamical formulation of optimal transport}, which will be justified in~\ref{thm:bb} and reads as
 \begin{equation}
 	\begin{aligned}
 		W_2^2(\mu,\nu) &= \inf_{(\rho,v)}
@@ -253,7 +254,7 @@ whenever $\rho_t>0$. Using normalization we obtain the \emph{Benamou-Brenier for
 \end{equation}
 The cost is understood through its lower semicontinuous extension, taking the value zero at $(\rho,J) = (0,0)$ and $+\infty$ whenever $\rho=0$ and $J\neq 0$. The main advantage of this formulation is that the nonlinear term in the constraints disappears, while the objective is convex. 
 
-The preceding argument provides the intuition behind the dynamical formulation under appropriate regularity assumptions. Its rigorous validity for general probability measures, including cases in which no optimal transport map exists, will be established in the following section.
+The preceding argument provides the intuition behind the dynamical formulation under appropriate regularity assumptions. Its rigorous validity for general probability measures with finite second moment, including cases in which no optimal transport map exists, will be established in the following section.
 
 
 
@@ -264,7 +265,7 @@ In the previous section, the dynamical formulation of optimal transport was moti
 %~\cite[Theorem~2.15]{AmbrosioSavare2007}
 , we first relate absolutely continuous curves in the Wasserstein space to the continuity equation and then prove the Benamou-Brenier formula. Since our transport cost is quadratic, we restrict the discussion to $W_2$.
 
-Throughout the proofs, measures are considered on $\mathbb{R}^n$. This allows us to use the standard results for the Wasserstein space $\mathscr{P}_2(\mathbb{R}^n)$. The relation to the bounded, convex domain $\Omega$ introduced in Section ~\ref{sec:dynamical_ot} is discussed at the end of this section.
+Throughout the proofs, measures are considered on $\mathbb{R}^n$. This allows us to use the standard results for the Wasserstein space $\mathscr{P}_2(\mathbb{R}^n)$. The relation to the bounded, convex domain $\Omega$ introduced in Section~\ref{sec:dynamical_ot} is discussed at the end of this section.
 \begin{definition}[Absolutely Continuous Curve]
 	Let $(X,d)$ be a metric space. A curve $\gamma:[0,1]\to X$ is called \emph{absolutely continuous} if there exists a non-negative $g\in L^1(0,1)$ such that 
 	\begin{equation}
@@ -278,7 +279,7 @@ Throughout the proofs, measures are considered on $\mathbb{R}^n$. This allows us
 		|\gamma'|(t) := \lim_{h\to0}\frac{d(\gamma(t+h),\gamma(t))}{|h|}.\label{eq:metric_derivative}
 	\end{equation}	
 \end{definition}
-For absolutely continuous curves, the metric derivative exists for almost every $t$ and is the smallest admissible function $g$ in \eqref{eq:ac_curve}. The following estimate will be used repeatedly.
+For absolutely continuous curves, the metric derivative exists for almost every $t$ and is the smallest admissible function $g$ in \eqref{eq:ac_curve}. The following estimate will be used repeatedly. %TODO citen!
 
 \begin{lemma}[Length Estimate]
 	\label{lem:metric_length}
@@ -307,41 +308,41 @@ holds in the distributional sense if
 \begin{equation}
 	\int_0^1\int_{\mathbb{R}^n} \left(\partial_t\varphi(t,x) + v_t(x)\cdot\nabla_x\varphi(t,x)\right)\,\mathrm{d}\mu_t(x)\,\mathrm{d}t = 0\label{eq:ce_weak}
 \end{equation}
-for all $\varphi\in C_c^\infty((0,1)\times \mathbb{R}^n)$. We assume $\int_0^1\|v_t\|_{L^2(\mu_t)}^2\,\mathrm{d}t<\infty$. The associated vector-valued flux measure is $J_t:=v_t\mu_t$; if $\mu_t$ has a density $\rho_t$, then $J_t$ has the density $\rho_t v_t$.
+for all $\varphi\in C_c^\infty((0,1)\times \mathbb{R}^n)$. We assumed $\int_0^1\|v_t\|_{L^2(\mu_t)}^2\,\mathrm{d}t<\infty$. The associated vector-valued flux measure is $J_t:=v_t\mu_t$; if $\mu_t$ has a density $\rho_t$, then $J_t$ has the density $\rho_t v_t$.
 
-\begin{lemma}[Lipschitz Reparametrization]
-	\label{lem:arc_length}
-	Every curve $\gamma\in AC([0,1];X)$ admits an arc-length parametrization which is $1$-Lipschitz on $[0,L(\gamma)]$, where 
-	$$
-	L(\gamma):=\int_0^1 |\gamma'|(r)\,\mathrm{d}r.
-	$$
-\end{lemma}
-\begin{proof}
-	Define the accumulated length
-	$$
-	\ell(t) :=\int_0^t|\gamma'|(r)\,\mathrm{d}r.
-	$$
-	By Lemma ~\ref{lem:metric_length}, $d(\gamma(s),\gamma(t))\leq\ell(t)-\ell(s)$ whenever $s\leq t$. In particular, $\gamma$ is constant on each interval on which $\ell$ is constant. If $L(\gamma)=0$, the curve is constant and the assertion is trivial. Otherwise $\ell$ is continuous and maps $[0,1]$ onto $[0,L(\gamma)]$. For $\sigma \in [0,L(\gamma)]$ let
-	$$
-	\tau(\sigma):=\min\{t\in[0,1] \mid \ell(t)=\sigma\}, \qquad \widetilde\gamma(\sigma):=\gamma(\tau(\sigma)).
-	$$
-	For $\sigma_1\leq\sigma_2$, we have
-	\begin{align*}
-		d(\widetilde\gamma(\sigma_1),\widetilde\gamma(\sigma_2)) &\leq \int_{\tau(\sigma_1)}^{\tau(\sigma_2)}|\gamma'|(r)\,\mathrm{d}r\\
-																 &=\ell(\tau(\sigma_2))-\ell(\tau(\sigma_1)) = \sigma_2-\sigma_1.
-	\end{align*}
-	
-\end{proof}
-
-The lemma permits replacing a curve by a Lipschitz curve with the same path, but a different time variable. In Santambrogio's proof of ~\cite[Section~5.3.2]{Santambrogio2015}, this simplifies the estimates by giving a uniform speed bound.
-\begin{lemma}[Existence of an Optimal Transport Map]
+%\begin{lemma}[Lipschitz Reparametrization]
+%	\label{lem:arc_length}
+%	Every curve $\gamma\in AC([0,1];X)$ admits an arc-length parametrization which is $1$-Lipschitz on $[0,L(\gamma)]$, where 
+%	$$
+%	L(\gamma):=\int_0^1 |\gamma'|(r)\,\mathrm{d}r.
+%	$$
+%\end{lemma}
+%\begin{proof}
+%	Define the accumulated length
+%	$$
+%	\ell(t) :=\int_0^t|\gamma'|(r)\,\mathrm{d}r.
+%	$$
+%	By Lemma~\ref{lem:metric_length}, $d(\gamma(s),\gamma(t))\leq\ell(t)-\ell(s)$ whenever $s\leq t$. In particular, $\gamma$ is constant on each interval on which $\ell$ is constant. If $L(\gamma)=0$, the curve is constant and the assertion is trivial. Otherwise $\ell$ is continuous and maps $[0,1]$ onto $[0,L(\gamma)]$. For $\sigma \in [0,L(\gamma)]$ let
+%	$$
+%	\tau(\sigma):=\min\{t\in[0,1] \mid \ell(t)=\sigma\}, \qquad \widetilde\gamma(\sigma):=\gamma(\tau(\sigma)).
+%	$$
+%	For $\sigma_1\leq\sigma_2$, we have
+%	\begin{align*}
+%		d(\widetilde\gamma(\sigma_1),\widetilde\gamma(\sigma_2)) &\leq \int_{\tau(\sigma_1)}^{\tau(\sigma_2)}|\gamma'|(r)\,\mathrm{d}r\\
+%																 &=\ell(\tau(\sigma_2))-\ell(\tau(\sigma_1)) = \sigma_2-\sigma_1.
+%	\end{align*}
+%	
+%\end{proof}
+%
+%The lemma permits replacing a curve by a Lipschitz curve with the same path, but a different time variable. In Santambrogio's proof of~\cite[Section~5.3.2]{Santambrogio2015}, this simplifies the estimates by giving a uniform speed bound.
+\begin{theorem}[Existence of an Optimal Transport Map]
 	\label{lem:brenier}
 	Let $\mu,\nu\in\mathscr{P}_2(\mathbb{R}^n)$ and suppose that $\mu\ll\mathcal{L}^n$. For the quadratic cost $|x-y|^2$, there exists an optimal transport map $T:\mathbb{R}^n\to \mathbb{R}^n$ such that $T_\#\mu = \nu$ and 
 	$$
 	W_2^2(\mu,\nu) = \int_{\mathbb{R}^n}|T(x)-x|^2\,\mathrm{d}\mu(x)
 	$$
 	It is unique $\mu$-almost everywhere and is the gradient of a convex function $\mu$-almost everywhere
-\end{lemma}
+\end{theorem}
 
 The proof uses the characterization of optimal plans by cyclical monotonicity and is not reproduced here; for a detailed walkthrough see \cite[Theorem~2.3]{AmbrosioSavare2007}. Unlike Theorem~\ref{thm:optimal-plan}, which established existence of a transport plan, this theorem guarantees that the optimal plan is induced by a unique map under the additional absolute continuity assumption. We use the lemma only after mollifying the measures, so that the source measures possess densities.
 
@@ -367,7 +368,7 @@ $$
 Moreover, $\mathcal{C}$ is lower semicontinuous under narrow convergence of $M$ and weak-* convergence of $E$. The same assertions hold with $(0,1)\times \mathbb{R}^n$ being replaced by an open subset.
 \end{lemma}
 \begin{proof}[Proof idea]
-	If $E=vM$, the square gives
+	If $E=vM$, completing the square gives
 	$$
 	\int_0^1\int_{\mathbb{R}^n} b\cdot\mathrm dE - \frac{1}{2}\int_0^1\int_{\mathbb{R}^n} |b|^2\,\mathrm dM = \frac{1}{2} \lVert v\rVert_{L^2(M)}^2-\frac{1}{2} \lVert v-b\rVert_{L^2(M)}^2.
 	$$
@@ -380,7 +381,7 @@ Moreover, $\mathcal{C}$ is lower semicontinuous under narrow convergence of $M$ 
 	$$
 	The Riesz representation theorem then yields a function $v\in L^2(M; \mathbb{R}^n)$ such that $E=vM$.
 
-	Finally, lower semicontinuity follows from the fact that $\mathcal{C}$ is a supremum of continuous functionals.
+	Finally, lower semicontinuity follows from the fact that $\mathcal{C}$ is a supremum of continuous functionals, since $b$ and $|b|^2$ lie in $C_c$.
 	%Each expression under the supremum is continuous for the stated forms of convergence and their supremum is lower semicontinuous. 
 \end{proof}
 
@@ -388,10 +389,10 @@ We now establish the first connection between the metric and the dynamic perspec
 
 We follow the approximation strategy of \cite[Theorem~5.14]{Santambrogio2015}, adapted to the quadratic case on $\mathbb{R}^n$. For the corresponding characterization of absolutely continuous curve in $\mathscr{P}_2(\mathbb{R}^n)$, we also refer to \cite[Theorem~2.15]{AmbrosioSavare2007}.
 
-\begin{theorem}
+\begin{theorem}\label{thm:distributional}
 	Let $(\mu_t)_{t\in[0,1]}\in AC^2([0,1];\mathscr{P}_2(\mathbb R^n))$. Then there exists a Borel velocity field $v:(0,1)\times \mathbb{R}^n\to \mathbb{R}^n$ satisfying 
 	\begin{itemize}
-		\item the continuity equation in the distributional sense
+		\item the continuity equation in the distributional sense,
 		\item $\lVert v_t\rVert_{L^2(\mu_t)}\leq|\mu'|(t)$ for a.e. $t\in[0,1]$.
 	\end{itemize}
 \end{theorem}
@@ -401,7 +402,7 @@ This theorem can also be proven for $\lVert v_t\rVert_{L^p}$, where $p>1$ (see \
 	$$
 	\widetilde\mu_t^k:=\mu_t*\eta_k.
 	$$
-	The regularized measures are absolutely continuous with respect to the Lebesgue measure, so that Lemma ~\ref{lem:brenier} applies. We distinguish $\widetilde\mu_t^k$ from the piecewise interpolated measures $\mu_t^k$ constructed below.
+	The regularized measures are absolutely continuous with respect to the Lebesgue measure, so that Lemma~\ref{lem:brenier} applies. We distinguish $\widetilde\mu_t^k$ from the piecewise interpolated measures $\mu_t^k$ constructed below.
 
 	Two useful consequences of convolution (with mollifiers) are 
 	\begin{equation}
@@ -438,7 +439,7 @@ We differentiate the trajectories with respect to time to obtain the Lagrangian 
 $$
 v^{i,k}(x):=\frac{\mathrm d}{\mathrm dt} T_t^{i,k}(x) = k(T^{i,k}(x)-x).
 $$
-This velocity is again is expressed in terms of the starting position $x$. For the continuity equation, we define the Eulerian velocity by 
+This velocity is again expressed in terms of the starting position $x$. For the continuity equation, we define the Eulerian velocity by 
 $$
 v_t^k(y) := v^{i,k}\left((T_t^{i,k})^{-1}(y)\right),\qquad t\in (t_i,t_{i+1}).
 $$
@@ -446,15 +447,15 @@ $$
 %\begin{align*}
 %	(T_t^{i,k}(x)-T_t^{i,k}(z))\cdot(x-z)
 %\end{align*}
-To justify the existence of $(T_t^{i,k})^{-1}$, $T^{i,k}$ is the gradient of a convex function and hence monotone; taking $t\in(t_i,t_{i+1})$, the map $T_t^{i,k}$ is even strictly monotone and therfore, its inverse is well-defined $\mu_t^k$-almost everywhere.
+To justify the existence of $(T_t^{i,k})^{-1}$, $T^{i,k}$ is the gradient of a convex function and hence monotone; taking $t\in(t_i,t_{i+1})$, the map $T_t^{i,k}$ is even strictly monotone and therefore, its inverse is well-defined $\mu_t^k$-almost everywhere.
 
-Let $\varphi\in C_c^\infty((0,1)\times \mathbb{R}^n$. On each interval, the pushforward identity and the chain rule yield
+Let $\varphi\in C_c^\infty((0,1)\times \mathbb{R}^n)$. On each interval, the pushforward identity and the chain rule yield
 \begin{align*}
 	\frac{\mathrm d}{\mathrm dt}\int_{\mathbb{R}^n}\varphi(t,y)\,\mathrm d\mu_t^k(y) &= \frac{\mathrm d}{\mathrm dt}\int_{\mathbb{R}^n}\varphi(t,T_t^{i,k}(x))\,\mathrm d\widetilde\mu_{t_i}^k(x)\\
 																						   &=\int_{\mathbb{R}^n}\left(\partial_t\varphi(t,T_t^{i,k}(x)) + \nabla_x\varphi(t,T_t^{i,k}(x))\cdot v^{i,k}(x)\right)\,\mathrm d\widetilde\mu_{t_i}^k(x)\\
 																						   &=\int_{\mathbb{R}^n}\left(\partial_t\varphi(t,y) + \nabla_x\varphi(t,y)\cdot v_t^k(y)\right)\,\mathrm d\mu_t^k(y).
 \end{align*}
-Since $\varphi$ is compactly supported, the derivatives are bounded and the endpoints for every derivative and since $v^{i,k}$ is integrable, differentiation under the integral is well-defined. Thus,
+Since $\varphi$ is compactly supported, $\varphi, \partial_t\varphi$ and $\nabla_x\varphi$ are bounded. Since $v^{i,k}$ is integrable, differentiation under the integral is well-defined by dominated convergence. Thus,
 $$
 \int_0^1\int_{\mathbb{R}^n}(\partial_t\varphi+\nabla_x\varphi\cdot v_t^k)\,\mathrm d\mu_t^k\,\mathrm dt=0.
 $$
@@ -473,7 +474,7 @@ The last inequality follows from Cauchy-Schwarz and the fact that $t_{i+1}-t_i=\
 	\label{eq:global-discrete-energy}
 \end{equation}
 
-We still need to show the uniform convergence of $\mu_t^k$ in time to $\mu_t$ with respect to $W_2$. This is easily shown by a triangle-inequality argument, Lemma~\ref{lem:metric_length} and the convolution properties mentioned above. Explicitly, for $t\in[t_i,t_{i+1}]$, it is 
+We still need to show the uniform convergence of $\mu_t^k$ in time to $\mu_t$ with respect to $W_2$. This is shown by a triangle-inequality argument, Lemma~\ref{lem:metric_length} and the convolution properties mentioned above. Explicitly, for $t\in[t_i,t_{i+1}]$, it is 
 \begin{align*}
 	W_2(\mu_t^k,\mu_t)&\leq W_2(\mu_t^k,\widetilde\mu_{t_i}^k) + W_2(\widetilde\mu_{t_i}^k,\mu_{t_i}) + W_2(\mu_{t_i},\mu_t).
 \end{align*}
@@ -481,7 +482,7 @@ We estimate the three terms separately. For the first term, consider the transpo
 $$
 \gamma_t^k := (T_t^{i,k},\operatorname{Id})_\#\widetilde\mu_{t_i}^k
 $$
-with marginals $\mu_t^k$ and $\widetilde\mu_{t_i}^k$ respectively. Consequently
+with marginals $\mu_t^k$ and $\widetilde\mu_{t_i}^k$, respectively. Consequently,
 \begin{align*}
 	W_2^2(\mu_t^k,\widetilde\mu_{t_i}^k)&\leq\int_{\mathbb{R}^n}|T_t^{i,k}(x)-x|^2\,\mathrm d\widetilde\mu_{t_i}^k(x)\\
 										&=(kt-i)^2\int_{\mathbb{R}^n}|T^{i,k}(x)-x|^2\,\mathrm d\widetilde\mu_{t_i}^k(x)\\
@@ -496,7 +497,7 @@ For the second term, \eqref{eq:mollifier-error} gives
 $$
 W_2(\widetilde\mu_{t_i}^k,\mu_{t_i})\leq \frac{1}{k}
 $$
-and for the third term, we apply Lemma ~\ref{lem:metric_length} once more, so that
+and for the third term, we apply Lemma~\ref{lem:metric_length} once more, so that
 $$
 W_2(\mu_{t_i},\mu_t)\leq\int_{t_i}^{t_{i+1}}|\mu'|(s)\,\mathrm ds.
 $$
@@ -507,7 +508,7 @@ Combining these estimates and applying Cauchy-Schwarz yields
 					   &\implies\sup_{t\in[0,1]}W_2(\mu_t^k,\mu_t)\overset{k\to\infty}{\longrightarrow}0.
 \end{align*}
 
-At this point, we have constructed approximating measure curves $\mu_t^k$ and corresponding velocity fields $v_t^k$ satisfying the continuity equation and a uniform bound on the energy. However, we still need to construct a velocity field for the original curve $\mu_t$. Since the vector fields $v_t^k$ belong to different spaces, we cannot directly apply weak compactness. Instead, we consider the associated space-time flux measures, as introduced in ~\ref{lem:quadratic-action} to extract a convergent subsequence because of weak-* compactness.
+At this point, we have constructed approximating measure curves $\mu_t^k$ and corresponding velocity fields $v_t^k$ satisfying the continuity equation and a uniform bound on the energy. However, we still need to construct a velocity field for the original curve $\mu_t$. Since the vector fields $v_t^k$ belong to different spaces, we cannot directly apply weak compactness. Instead, we consider the associated space-time flux measures, as introduced in Lemma~\ref{lem:quadratic-action}, to extract a convergent subsequence because of weak-* compactness.
 
 Define $M^k$ and $E^k$ by 
 $$
@@ -515,13 +516,13 @@ $$
 $$
 Since each $\mu_t^k$ is a probability measure, using Cauchy-Schwarz gives us
 \begin{align*}
-	\lVert E^k\rVert_{\mathrm{TV}} &=\int_0^1\int_{\mathbb{R}^n}|v_t^k|\,\mathrm d\mu_t^k\mathrm dt\\
+	\lVert E^k\rVert_{\mathrm{TV}} &=\int_0^1\int_{\mathbb{R}^n}|v_t^k|\,\mathrm d\mu_t^k\,\mathrm dt\\
 								   &\leq\int_0^1 \lVert v_t^k\rVert_{L^2(\mu_t^k)}\,\mathrm dt\\
 								   &\leq \left(\int_0^1 \lVert v_t^k\rVert_{L^2(\mu_t^k)}^2\,\mathrm dt\right)^{\frac{1}{2}}\\
 								   &\leq\left(\int_0^1|\mu'|^2(t)\,\mathrm dt\right)^{\frac{1}{2}}.
 \end{align*}
 Hence $(E^k)_k$ is bounded and by Banach-Alaoglu 
-and the separability of $C_0((0,1)\times \mathbb{R}^n;\mathbb{R}^n)$, there exists a subsequence and a finite vector measure $E$ such that $E^k\rightharpoonup^* E$. Furthermore, uniform convergence in $W_2$ implies narrow convergence for every $t$. By dominated convergence, $M^k$ converges narrowly to $\mathrm dM(t,x)=\mathrm d\mu_t(x)\,\mathrm dt$. Passing to the limit the continuity equation yields
+and the separability of $C_0((0,1)\times \mathbb{R}^n;\mathbb{R}^n)$, there exists a subsequence and a finite vector measure $E$ such that $E^k\rightharpoonup^* E$. Furthermore, uniform convergence in $W_2$ implies narrow convergence for every $t$. By dominated convergence, $M^k$ converges narrowly to $\mathrm dM(t,x)=\mathrm d\mu_t(x)\,\mathrm dt$. Passing to the limit in the continuity equation yields
 $$
 \int_0^1\int_{\mathbb{R}^n}\partial_t\varphi\,\mathrm dM + \int_0^1\int_{\mathbb{R}^n} \nabla_x\varphi\cdot\mathrm dE=0 \qquad \forall\varphi \in C_c^\infty((0,1)\times \mathbb{R}^n).
 $$
@@ -549,7 +550,7 @@ For the converse direction, we start with a solution of the continuity equation 
 	$$
 	\partial_t\mu_t+\nabla\cdot(v_t\mu_t)=0,\qquad\int_0^1\ \lVert v_t\rVert_{L^2(\mu_t)}^2\,\mathrm dt<\infty.	
 	$$
-	Let $\eta$ be the standard Gaussian proability density on $\mathbb{R}^n$. For $\varepsilon > 0$, define the approximation of the identity by 
+	Let $\eta$ be the standard Gaussian probability density on $\mathbb{R}^n$. For $\varepsilon > 0$, define the approximation of the identity by 
 	$$
 	\eta^\varepsilon(x) := \varepsilon^{-n}\eta\left(\frac{x}{\varepsilon}\right)
 	$$
@@ -611,9 +612,9 @@ For the converse direction, we start with a solution of the continuity equation 
 											  &=(t-s)\int_s^t\int_{\mathbb{R}^n}|v_r^\varepsilon(y)|^2\,\mathrm d\mu_r^\varepsilon(y)\,\mathrm dr\\
 											  &\leq(t-s)\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}^2\,\mathrm dr.
 \end{align*}
-For the third line we used the differential equation defining $T_t$, in the inequality afterwards we applied Cauchy-Schwarz. The final inequality is the estimate of Lemma~\ref{lem:ce-regularization}. By the triangle inequality and the convergence in that lemma, we have
+For the third line we used the differential equation defining $T_t$, in the subsequent inequality we applied the Cauchy-Schwarz inequality. The final inequality is the estimate of Lemma~\ref{lem:ce-regularization}. By the triangle inequality and the convergence in that lemma, we have
 \begin{align*}
-	W_2(\mu_s,\mu_t)&\leq2\varepsilon\sqrt{m_2(\eta)}+\left((t-s)\int_s^t \lVert v_t\rVert_{L^2(\mu_r)}^2\,\mathrm dr\right)^{\frac{1}{2}}\\
+	W_2(\mu_s,\mu_t)&\leq2\varepsilon\sqrt{m_2(\eta)}+\left((t-s)\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}^2\,\mathrm dr\right)^{\frac{1}{2}}\\
 					&\overset{\varepsilon\to0}{\longrightarrow} \left((t-s)\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}^2\,\mathrm dr\right)^{\frac{1}{2}}.
 \end{align*}
 Before taking a difference quotient, we establish absolute continuity of the measure curve, so that the metric derivative exists almost everywhere. For this purpose, we use the Minkowski inequality for the estimate
@@ -623,10 +624,10 @@ Before taking a difference quotient, we establish absolute continuity of the mea
 											 &=\int_s^t \lVert v_r^\varepsilon\rVert_{L^2(\mu_r^\varepsilon)}\,\mathrm dr\\
 											 &\leq\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}\,\mathrm dr.
 \end{align*}
-For fixed $s,t$, the triangle inequality and the last assertion of Lemma~\ref{lem:ce-regularization} bound the error between the regularized and original distances by $2\varepsilon\sqrt{m_2(\eta)}$. Taking the limit and letting $\varepsilon$ go to zero for fixed times, we obtain 
+For fixed $s,t$, the triangle inequality and the last assertion of Lemma~\ref{lem:ce-regularization} bound the error between the regularized and original distances by $2\varepsilon\sqrt{m_2(\eta)}$. Letting $\varepsilon$ go to zero for fixed times, we obtain 
 \begin{equation}
 	\label{eq:ce-distance}
-	W_2^2(\mu_s,\mu_t)\leq\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}\,\mathrm dr.
+	W_2(\mu_s,\mu_t)\leq\int_s^t \lVert v_r\rVert_{L^2(\mu_r)}\,\mathrm dr.
 \end{equation}
 Since $r\mapsto \lVert v_r\rVert_{L^2(\mu_r)}$ belongs to $L^2(0,1)$, this is the defining inequality of an $AC^2$ curve in the Wasserstein space. Consequently, the metric derivative exists for almost every $t$. By \eqref{eq:ce-distance} and Cauchy-Schwarz, for $h>0$ with $t+h\leq 1$, we obtain
 $$
@@ -640,16 +641,16 @@ The left-hand side converges to $|\mu'|^2(t)$, while the right-hand side converg
 	$$
 	\lVert v_t\rVert_{L^2(\mu_t)} = |\mu'|(t)\qquad \text{for a.e. }t\in(0,1).	
 	$$
-	Every other Borel velocity field $w$ with finite quadratic action satisfying the continuity equation for the same curve has $\lVert w\rVert_{L^2(\mu_t)}\geq|\mu'|(t)$ for a.e. $t$.
+	Every other Borel velocity field $w_t$ with finite quadratic action satisfying the continuity equation for the same curve has $\lVert w_t\rVert_{L^2(\mu_t)}\geq|\mu'|(t)$ for a.e. $t$.
 \end{corollary}
 
-We can now establish the equivalence between the static and the dynamic formulation of optimal transport. The following proof follows the arguments of \cite[Theorem~5.28]{Santambrogio2015}, adapted to probability measures on $\mathbb{R}^n$.
+We can now establish the equivalence between the static and the dynamic formulation of optimal transport. Our proof adapts the arguments of \cite[Theorem~5.28]{Santambrogio2015} to probability measures on $\mathbb{R}^n$.
 The first inequality follows from estimating the distance between the endpoints of any admissible measure curve. To attain equality, we construct a constant-speed geodesic from an optimal transport plan and use the preceding characterization of absolutely continuous curves.
 \begin{theorem}[Benamou-Brenier Formula]
 	\label{thm:bb}
 	Let $\mu_0,\mu_1\in\mathscr{P}_2(\mathbb{R}^n)$. Then
 	\begin{equation}
-		\frac{1}{2}W_2^2(\mu_0,\mu_1)=\min_{(\mu,v)}\frac{1}{2}\int_0^1\int_{\mathbb{R}^n}|v_t|^2\,\mathrm d\mu_t\,\mathrm dt
+		\frac{1}{2}W_2^2(\mu_0,\mu_1)=\min_{(\mu,v)}\frac{1}{2}\int_0^1\int_{\mathbb{R}^n}|v_t|^2\,\mathrm d\mu_t\,\mathrm dt,
 	\end{equation}
 	where the minimum is taken over narrowly continuous curves in $\mathscr{P}_2(\mathbb{R}^n)$ with the prescribed endpoints and Borel velocity fields satisfying the distributional continuity equation and 
 	$$
@@ -657,13 +658,13 @@ The first inequality follows from estimating the distance between the endpoints 
 	$$
 \end{theorem}
 \begin{proof}
-	First, let $(\mu,v)$ be any admissible pair. By Theorem~\ref{thm:ce-to-ac}, the curve is absolutely continuous in $W_2$ and its metric derivative is bounded by the norm of $v_t$. Lemma ~\ref{lem:metric_length} and Cauchy-Schwarz yield 
+	First, let $(\mu,v)$ be any admissible pair. By Theorem~\ref{thm:ce-to-ac}, the curve is absolutely continuous in $W_2$ and its metric derivative is bounded by the norm of $v_t$. Lemma~\ref{lem:metric_length} and Cauchy-Schwarz yield 
 	\begin{align*}
 		W_2(\mu_0,\mu_1) &\leq\int_0^1|\mu'|(t)\,\mathrm dt\\
 						 &\leq\int_0^1 \lVert v_t\rVert_{L^2(\mu_t)}\,\mathrm dt\\
 						 &\leq\left(\int_0^1 \lVert v_t\rVert_{L^2(\mu_t)}^2\,\mathrm dt\right)^{\frac{1}{2}}.
 	\end{align*}
-	Conversely, let $\gamma\in\Gamma(\mu_0,\mu_1)$ be an optimal transport plan for the quadratic cost and define the interpolation by
+	Conversely, let $\gamma\in\Gamma(\mu_0,\mu_1)$ be an optimal transport plan for the quadratic cost, which exists by Theorem~\ref{thm:optimal-plan} and define the interpolation by
 	$$
 	X_t(x,y):=(1-t)x+ty,\qquad \mu_t:=(X_t)_\#\gamma.
 	$$
@@ -673,7 +674,7 @@ The first inequality follows from estimating the distance between the endpoints 
 						   &=(t-s)^2\int_{\mathbb{R}^n \times \mathbb{R}^n}|y-x|^2\,\mathrm d\gamma(x,y)\\
 						   &=(t-s)^2W_2^2(\mu_0,\mu_1).
 	\end{align*}
-	In particular, we the curve is Lipschitz and by the triangle inequality we get
+	In particular, the curve is Lipschitz and by the triangle inequality we get
 	\begin{align*}
 	W_2(\mu_0,\mu_1)&\leq W_2(\mu_0,\mu_s)+W_2(\mu_s,\mu_t)+W_2(\mu_t,\mu_1)\\&\leq sW_2(\mu_0,\mu_1) + (t-s)W_2(\mu_0,\mu_1)+(1-t)W_2(\mu_0,\mu_1) = W_2(\mu_0,\mu_1). 
 \end{align*}
@@ -683,19 +684,19 @@ $$
 $$
 \end{proof}
 \begin{remark}
-	If the endpoint measures are concentrated in a convex domain $\Omega$, their displacement interpolation remains concentrated in $\Omega$. For absolutely continuous endpoint measures, the interpolated measures are also absolutely continuous. Writing $\mu_t = \rho_t\\mathcal{L}^n$ and $J_t=\rho_t v_t$ the quadratic action becomes
+	If the endpoint measures are concentrated in a convex domain $\Omega$, their displacement interpolation remains concentrated in $\Omega$. For absolutely continuous endpoint measures, the interpolated measures are also absolutely continuous. Writing $\mu_t = \rho_t\mathcal{L}^n$ and $J_t=\rho_t v_t$ the quadratic action becomes
 	$$
 	\frac{1}{2}\int_0^1\int_\Omega |v_t|^2\rho_t\,\mathrm dx\,\mathrm dt = \int_0^1\int_\Omega\frac{|J_t|^2}{2\rho_t}\,\mathrm dx\,\mathrm dt.
 	$$
-	Interpreting the no-flux boundary boundary condition weakly through the continuity equation for the measures extended by zero outside $\Omega$, we recover the density-flux formultation \eqref{eq:BB}.
+	Interpreting the no-flux boundary condition weakly through the continuity equation for the measures extended by zero outside $\Omega$, we recover the density-flux formultation \eqref{eq:BB}.
 \end{remark}
 
-\subsection{Numerical Analysis of the Saddle-Point Problem}
+\subsection{Numerical Solution of the Saddle-Point Problem}
 \label{sec:alg2}
 
 In this section, we follow the augmented Lagrangian approach introduced by Benamou and Brenier \cite{BB2000} to solve the dynamic optimal transport problem. The main idea is to replace the nonlinear kinetic transport cost by a convex dual representation. The resulting saddle-point problem can then be treated by the ALG2 algorithm, whose iterations consist of solving a linear elliptic equation, performing a pointwise projection, and updating a Lagrange multiplier.
 
-To clarify notation, $\nabla_{t,x}\varphi$ denotes the space-time gradient. We assume $\rho_0,\rho_1\in L^2(\Omega)$, where $\Omega\subset \mathbb{R}^n$ is bounded. We also consider 
+To clarify notation, $\nabla_{t,x}\varphi$ denotes the space-time gradient. We assume $\rho_0,\rho_1\in L^2(\Omega)$, where $\Omega\subset \mathbb{R}^n$ is the bounded convex domain from Section~\ref{sec:dynamical_ot}. We also consider 
 $$
 \varphi\in H^1((0,1)\times\Omega)
 $$
@@ -711,14 +712,14 @@ $$
 We use the convention for $\rho=0$ introduced at the end of Section~\ref{sec:dynamical_ot}, and set the cost to $+\infty$ for $\rho<0$. The constrained problem is formally equivalent to 
 $$
 %\inf_{(\rho,J)}\sup_{\varphi}\mathcal L(\rho,J,\varphi).
-\infsup{(\rho,J)}{\varphi}\mathcal{L}(\rho,J,\varphi).
+\infsup{(\rho,J)}{\varphi}\mathcal{L}(\varphi,\rho,J).
 $$
 Here $\varphi$ is a scalar function in space-time and acts as the Lagrange multiplier for the continuity equation.
 \begin{lemma}
 	We can rewrite $\frac{|J|^2}{2\rho}$ as the supremum of affine linear convex functions, namely
-	$$
+	\begin{equation}\label{lem:dual-kinetic}
 	\sup_{(a,b)\in K}(a\rho + b \cdot J),\quad K:=\left\{(a,b)\in \mathbb{R}\times \mathbb{R}^n\mid a + \frac{|b|^2}{2}\leq 0\right\}.
-	$$
+\end{equation}
 \end{lemma}
 
 \begin{proof}
@@ -727,13 +728,14 @@ Here $\varphi$ is a scalar function in space-time and acts as the Lagrange multi
 		\sup_{(a,b)\in K}(a\rho + b\cdot J) &= \sup_{b\in \mathbb{R}^n}\left(-\frac{\rho}{2}|b|^2 + b\cdot J \right)\\
 											&=\sup_{b\in \mathbb{R}^n}\left(\frac{|J|^2}{2\rho}-\frac{\rho}{2}\left|b-\frac J\rho\right|^2\right) = \frac{|J|^2}{2\rho}.
 	\end{align*}
-	If $\rho=0$ and $J=0$, the supremum is set to zero. If $\rho=0$ and $J\neq 0$, choosing $b$ as a positive multiple of $J$ makes the supremum infinte. Lastly, if $\rho<0$, choosing $b=0$ and letting $a\to-\infty$ yields $+\infty$.
+	If $\rho=0$ and $J=0$, the supremum is set to zero. If $\rho=0$ and $J\neq 0$, choosing $b$ as a positive multiple of $J$ makes the supremum equal to $+\infty$. Lastly, if $\rho<0$, choosing $b=0$ and letting $a\to-\infty$ yields $+\infty$.
 \end{proof}
-For the remainder of the numerical derivation, introduce
+For the remainder of the numerical derivation, we 
+introduce
 $$
 z:=\begin{pmatrix}
 \rho\\J
-\end{pmatrix}\in ,\qquad q:= \begin{pmatrix}
+\end{pmatrix} ,\qquad q:= \begin{pmatrix}
 a\\b
 \end{pmatrix},\qquad \langle z,q\rangle := \int_0^1\int_\Omega z\cdot q\,\mathrm dx\,\mathrm dt, \quad \lVert u\rVert^2 = \langle u,u\rangle,
 $$
@@ -745,15 +747,16 @@ $$
 	+\infty,&\text{otherwise}.
 \end{cases}
 $$
-Using the representations established in Section~2.3, we can write
+%Using the representations established in Section~2.3, we can write
+By Lemma~\ref{lem:dual-kinetic} and the interchange of supremum and the integral
 $$
-\int_0^1\int_{\mathbb{R}^n} \frac{|J|^2}{2\rho}\,\mathrm dx\,\mathrm dt = \sup_q\langle z,q\rangle-\iota(q)\}.
+\int_0^1\int_{\mathbb{R}^n} \frac{|J|^2}{2\rho}\,\mathrm dx\,\mathrm dt = \sup_q\{\langle z,q\rangle-\iota(q)\}.
 $$
 Furthermore, the remaining terms in the original Lagrangian can be written as 
 $$
 -\int_0^1\int_{\mathbb{R}^n} \left(\rho\partial_t\varphi + J\cdot \nabla_x\varphi\right) \,\mathrm dx\,\mathrm dt = -\langle z,\nabla_{t,x}\varphi\rangle.
 $$
-Substituting both identities and negating the terms to have an $\mathrm{inf},\mathrm{sup}$ exchange yields
+Substituting both identities and using $-\inf \sup(\mathcal{L}) = \sup\inf(- \mathcal{L})$ yields%negating the terms to have an $\mathrm{inf},\mathrm{sup}$ exchange yields
 
 $$
 -\infsup{(\rho,J)}{\varphi} \mathcal{L}(\varphi,\rho,J) = \supinf{z}{(\varphi,q)} \iota(q) - G(\varphi) + \langle z,\nabla_{t,x}\varphi-q\rangle
@@ -766,7 +769,7 @@ $$
 For a parameter $r>0$, define
 \begin{equation}
 	\label{eq:alg2}
-	\mathcal{L}_r(\varphi,q,z) := \iota(q)-G(\varphi) + \langle z,\nabla_{t,x}\varphi - q\rangle + \frac r2\|\nabla_{t,x}\varphi - q\|^2
+	\mathcal{L}_r(\varphi,q,z) := \iota(q)-G(\varphi) + \langle z,\nabla_{t,x}\varphi - q\rangle + \frac r2\|\nabla_{t,x}\varphi - q\|^2.
 \end{equation}
 Starting from $q^0$ and $z^0$, ALG2 alternates minimization with respect to $\varphi$ and $q$, followed by a multiplier update. We now derive these three steps.
 \paragraph{Step A: Update of $\varphi$.}
@@ -785,15 +788,15 @@ For a test direction $\psi$, its first variation is
 Setting this expression equal to zero yields the weak problem
 \begin{equation}
 	\label{eq:alg2_weak}
-	r\int_0^1\int_\Omega\nabla_{t,x}\varphi^{k+1}\cdot \nabla\psi\,\mathrm dx\,\mathrm dt = G(\psi) + \int_0^1\int_\Omega(rq^k-z^k)\cdot\nabla_{t,x}\psi\,\mathrm dx\,\mathrm dt
+	r\int_0^1\int_\Omega\nabla_{t,x}\varphi^{k+1}\cdot \nabla_{t,x}\psi\,\mathrm dx\,\mathrm dt = G(\psi) + \int_0^1\int_\Omega(rq^k-z^k)\cdot\nabla_{t,x}\psi\,\mathrm dx\,\mathrm dt
 \end{equation}
 for every admissible $\psi$.
 
 This weak formulation is preferable for numerical purposes, since it contains the prescribed endpoint data through $G$. To identify its strong form, suppose the iterates are smooth and set 
 $$
 A^k := z^k+r(\nabla_{t,x}\varphi^{k+1}-q^k) = \begin{pmatrix}
-A_t^k\\ A_x^k.
-\end{pmatrix}
+A_t^k\\ A_x^k
+\end{pmatrix}.
 $$
 Then \eqref{eq:alg2_weak} is equivalent to 
 $$
@@ -816,13 +819,13 @@ The time-boundary conditions are inhomogeneous, in the sense that
 	A_t^k(0,x) = \rho_0(x),\qquad A_t^k(1,x) = \rho_1(x).
 \end{equation}
 
-For the no-flux setting in Section ~\ref{sec:dynamical_ot}, the spatial boundary condition is
+For the no-flux setting in Section~\ref{sec:dynamical_ot}, the spatial boundary condition is
 $$
 A_x^k\cdot n = 0\qquad \text{on }(0,1)\times\partial\Omega.
 $$
 In particular, the endpoint terms cannot simply be omitted. Benamou and Brenier also considered periodic boundary conditions in space, which replace the spatial boundary condition.
 
-For completeness, we briefly discuss solvability. Assume $\rho_0,\rho_1\in L^2(\Omega)$, $q^k,z^k\in L^2((0,1)\times \Omega)$. Since the trace operator of functions in $H^1((0,1)\times \Omega)$ are in $L^2(\Omega)$, the right-hand side of \eqref{eq:alg2_weak} is continuous on $H^1((0,1)\times\Omega)$. Since the initial and final densities have equal mass, $G(1)=0$, and the right-hand side vanishes on constants. The bilinear form 
+For completeness, we briefly discuss solvability. Assume $\rho_0,\rho_1\in L^2(\Omega)$, $q^k,z^k\in L^2((0,1)\times \Omega)$. Since the traces $\varphi(0,\cdot),\varphi(1,\cdot)$ of $\varphi \in H^1((0,1)\times \Omega)$ are in $L^2(\Omega)$, the right-hand side of \eqref{eq:alg2_weak} is continuous on $H^1((0,1)\times\Omega)$. Since the initial and final densities have equal mass, $G(1)=0$, and the right-hand side vanishes on constants. The bilinear form 
 $$
 a(\varphi,\psi) := r\int_0^1\int_\Omega\nabla_{t,x}\varphi\cdot \nabla_{t,x}\psi\,\mathrm dx\,\mathrm dt
 $$
@@ -830,7 +833,7 @@ is continuous and, by the Poincar\'e inequality, coercive on $H^1((0,1)\times\Om
 
 For numerical convenience, Benamou and Brenier additionally consider a small perturbation of the Laplace equation,
 $$
--r\Delta_{t,x}\varphi^{k+1}+r\varepsilon\varphi^{k+1} = \nabla_{t,x}\cdot(z^k-rq^k),\qquad \varepsilon>0,
+-r\Delta_{t,x}\varphi^{k+1}+r\varepsilon\varphi^{k+1} = \operatorname{div}_{t,x}\cdot(z^k-rq^k),\qquad \varepsilon>0,
 $$
 with the corresponding boundary conditions.
 
@@ -847,7 +850,7 @@ the update is the pointwise projection. We solve
 \begin{equation}
 	\min_{(a,b)\in K}\left((a-\alpha)^2+|b-\beta|^2\right).
 \end{equation}
-If $\alpha +\frac{|\beta|^2}{2}\leq0$, the point $p$ is already feasible, so $q^{k+1}=p^{k+1}$, if $p\in K$. Otherwise the constraint is active. Introducing a scalar Lagrange multiplier $\lambda>0$, we consider
+If $\alpha +\frac{|\beta|^2}{2}\leq0$, the point $p$ is already feasible, so $q^{k+1}=p^{k+1}$. Otherwise the constraint is active. Introducing a scalar Lagrange multiplier $\lambda>0$, we consider
 $$
 H(a,b,\lambda) = (a-\alpha)^2+|b-\beta|^2+\lambda\left(a+\frac{|b|^2}{2}\right).
 $$
@@ -867,16 +870,16 @@ Since
 $$
 h'(\lambda) = -\frac12-\frac{4|\beta|^2}{(2+\lambda)^3}<0,
 $$
-$H$ is strictly decreasing. In the active case $H(0) = \alpha+\frac{|\beta|^2}{2}>0$, while $H(\lambda)\to-\infty$ as $\lambda\to\infty$. Hence there exists exactly one positive solution. It can be computed by using Newton's method,
+$h$ is strictly decreasing. In the active case $h(0) = \alpha+\frac{|\beta|^2}{2}>0$, while $h(\lambda)\to-\infty$ as $\lambda\to\infty$. Hence there exists exactly one positive solution. It can be computed by using Newton's method,
 $$
-\lambda_{k+1}=\lambda_j-\frac{H(\lambda_k)}{H'(\lambda_k)},
+\lambda_{k+1}=\lambda_j-\frac{h(\lambda_k)}{h'(\lambda_k)},
 $$
-and in the implementation ensuring $\lambda_k\geq 0$. The projected point for $(a,b)$ is given by
+and in the implementation ensuring $\lambda_k\geq 0$. The projection of $p^{k+1}$ onto $K$ is %The projected point for $(a,b)$ is given by
 $$
-\left(\alpha-\frac\lambda2,\frac{2\beta}{2+\lambda}\right).
+q^{k+1} = \left(\alpha-\frac\lambda2,\frac{2\beta}{2+\lambda}\right).
 $$
 
-\paragraph{Step C: Update of Lagrange-Multiplier.}
+\paragraph{Step C: Update of Lagrange multiplier.}
 Unlike the preceding two steps, the variable $z$ is maximized in the saddle-point formulation. The remaining step is therefore an ascent step for the Lagrange multiplier $z= (\rho,J)$:
 \begin{equation}
 	z^{k+1}=z^k+r\left(\nabla_{t,x}\varphi^{k+1}-q^{k+1}\right).
