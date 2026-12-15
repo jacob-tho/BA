@@ -50,10 +50,9 @@ $$
 $$
 Using integration by parts, the continuity equation and the no-flux boundary condition, we obtain
 \begin{align*}
-	&\int_0^1\int_\Omega J_t\cdot\nabla\log\rho_t\,\mathrm dx\,\mathrm dt\\
-	&=-\int_0^1\int_\Omega \log\rho_t\,\nabla\cdot J_t\,\mathrm dx\,\mathrm dt\\
+	\int_0^1\int_\Omega J_t\cdot\nabla\log\rho_t\,\mathrm dx\,\mathrm dt &=-\int_0^1\int_\Omega \log\rho_t\,\nabla\cdot J_t\,\mathrm dx\,\mathrm dt\\
 	  &=\int_0^1\int_\Omega\log\rho_t\left(\partial_t\rho_t-f_t+\nabla\cdot(\rho_t v_t^{wind})\right)\,\mathrm dx\,\mathrm dt\\
-	  &=\mathcal{E}(\rho_1)-\mathcal{E}(\rho_0) - \int_0^1\int_\Omega f_t\log\rho_t\,\mathrm dx\,\mathrm dt - \int_0^1\int_\Omega v_t^{wind}\cdot \nabla\rho_t\,\mathrm dx\,\mathrm dt %+ \int_0^1\int_\Omega v_t^{wind}\cdot \nabla\rho_t\,\mathrm dx\,\mathrm dt.
+	  &=\mathcal{E}(\rho_1)-\mathcal{E}(\rho_0) - \int_0^1\int_\Omega f_t\log\rho_t\,\mathrm dx\,\mathrm dt - \int_0^1\int_\Omega v_t^{wind}\cdot \nabla\rho_t\,\mathrm dx\,\mathrm dt. %+ \int_0^1\int_\Omega v_t^{wind}\cdot \nabla\rho_t\,\mathrm dx\,\mathrm dt.
 \end{align*}
 By the assumptions on the external velocity field, we have
 \begin{align*}
@@ -89,7 +88,7 @@ Finally, introducing the auxiliary variable $g_t:= \nabla\rho_t$, we obtain the 
 								(J_t+\rho_t v_t^{wind})\cdot n=0&\text{on }(0,1)\times\partial\Omega,\\
 							g_t=\nabla\rho_t&\text{in } (0,1)\times\Omega.\end{cases}
 \end{align*}
-Here $\alpha_f, \alpha_{dif}$ and $\alpha_{inv}$ are positive parameters controlling the relative contributions of the individual terms. Unlike in classical optimal transport, the initial and final densities need not be prescribed. If an endpoint density is prescribed, we impose the corresponding constraint
+Here $\alpha_f, \alpha_{dif}$ and $\alpha_{inv}$ are positive parameters controlling the relative contributions of the individual terms. Unlike in classical optimal transport, the initial and final densities need not be prescribed. If the endpoint densities are prescribed, we impose the corresponding constraint
 $$
 \rho(0,\cdot) = \rho_0,\quad \rho(1,\cdot)=\rho_1.
 $$
@@ -99,7 +98,7 @@ $$
 $$
 Thus, changes in the total mass are entirely determined by the source term and total mass is conserved if $f_t=0$.
 
-To derive a numerical scheme for the optimization problem introduced above, we first establish its weak formulation. Afterwards we proceed analogously to Section 3.4 and rewrite the problem using convex duality. %For convenience, we introduce the notation
+To derive a numerical scheme for the optimization problem introduced above, we first establish its weak formulation. Afterwards we proceed analogously to Section \ref{sec:alg2} and rewrite the problem using convex duality. %For convenience, we introduce the notation
 %$$
 %\langle u,v\rangle := \int_0^1\int_\Omega u\cdot v\,\mathrm dx\mathrm dt,\quad |u|^2 = \langle u,u\rangle.
 %$$
@@ -108,23 +107,23 @@ For the remainder of this chapter, we assume that $v^{wind}\in L^\infty((0,1)\ti
 	\rho, f &\in L^2((0,1)\times\Omega),\\
 	J,g &\in L^2((0,1)\times\Omega; \mathbb{R}^n),\\
 	\rho_0,\rho_1\geq 0 &\in L^2(\Omega),\\
-	z:&= (\rho, J, f, h).
+	z&:= (\rho, J, f, g).
 \end{align*}
-As in Section 3.4, we introduce a test function $\varphi\in H^1((0,1)\times\Omega)$ for the continuity equation. Integrating by parts in space and time and using the no-flux boundary condition yields
+As in Section \ref{sec:alg2}, we introduce a test function $\varphi\in H^1((0,1)\times\Omega)$ for the continuity equation. Integrating by parts in space and time and using the no-flux boundary condition yields
 \begin{align*}
 	0 &=\int_0^1\int_\Omega\varphi\left(\partial_t\rho_t + \nabla\cdot(J_t+\rho_t v_t^{wind})-f_t\right)\,\mathrm dx\,\mathrm dt\\&=\langle\rho_1,\varphi_1\rangle_{L^2(\Omega)} - \langle\rho_0,\varphi_0\rangle_{L^2(\Omega)} - \int_0^1\int_\Omega\left(\rho_t\partial_t\varphi + J_t\cdot\nabla\varphi + \rho_t v_t^{wind}\cdot\nabla\varphi + f_t\varphi\right)\,\mathrm dx\,\mathrm dt.
 \end{align*}
 We define the endpoint functional
 $$
-G(\varphi_t;\rho_0,\rho_1) := \int_\Omega(\rho_1\varphi_1-\rho_0\varphi_0)\,\mathrm dx.
+G(\varphi;\rho_0,\rho_1) := \int_\Omega(\rho_1\varphi_1-\rho_0\varphi_0)\,\mathrm dx.
 $$
-If both endpoint densities are prescribed, we may omit them from the notation and it reduces to the functional $G(\varphi_t)$ introduced in Section 3.4. The weak formulation of the continuity equation is therefore given by 
+If both endpoint densities are prescribed, we may omit them from the notation and it reduces to the functional $G(\varphi)$ introduced in Section \ref{sec:alg2}. The weak formulation of the continuity equation is therefore given by 
 \begin{equation}
-	\langle\rho,\partial_t\varphi + v^{wind}\cdot\nabla\varphi\rangle + \langle J,\nabla\varphi\rangle + \langle f,\varphi\rangle =G(\varphi_t;\rho_0,\rho_1) \label{eq:inverse-continuity}
+	\langle\rho,\partial_t\varphi + v^{wind}\cdot\nabla\varphi\rangle + \langle J,\nabla\varphi\rangle + \langle f,\varphi\rangle =G(\varphi;\rho_0,\rho_1) \label{eq:inverse-continuity}
 \end{equation}
 for all $\varphi\in H^1((0,1)\times\Omega)$. In particular, choosing $\varphi\equiv 1$ recovers the global mass balance. We account for this term by introducing a scalar Lagrange multiplier $\lambda_t\in\mathbb R$. For the gradient constraint, we first introduce the space 
 $$
-H_0(\operatorname{div};\Omega) := \left\{\vartheta \in H(\operatorname{div};\Omega)\mid \vartheta\cdot n = 0\text{ on }\partial\Omega\right\}
+H_0(\operatorname{div};\Omega) := \left\{\vartheta \in H(\operatorname{div};\Omega)\mid \vartheta\cdot n = 0\text{ on }\partial\Omega\right\}.
 $$
 Testing the constraint $g_t=\nabla \rho_t$ with $\vartheta\in L^2(0,1; H_0(\operatorname{div};\Omega))$ and integrating by parts yields 
 \begin{align*}
@@ -137,12 +136,11 @@ Testing the constraint $g_t=\nabla \rho_t$ with $\vartheta\in L^2(0,1; H_0(\oper
 %\end{equation}
 %for all admissible test functions $\vartheta$. 
 This lets us write the Lagrangian of our model as
-
 \begin{align*}
 	\mathcal{L}(\rho_t,J_t, f_t, g_t, \rho_0,\rho_1, \varphi_t, \vartheta_t, \lambda_t) &= \int_0^1\int_\Omega\frac{|J_t|^2}{2\rho_t}\,\mathrm{d}x\mathrm{d}t + \alpha_f^2\int_0^1\int_\Omega \frac{|f_t|^2}{2\rho_t}\,\mathrm{d}x\mathrm{d}t \\
 																  &+\alpha_{dif}^2\int_0^1\int_\Omega\frac{|g_t|^2}{2\rho_t}\,\mathrm{d}x\mathrm{d}t+\frac{\alpha_{inv}^2}{2} \int_0^1\int_\Gamma|\rho_t-\rho_{data}|^2\,\mathrm{d}x\mathrm{d}t\\
 																  &-\int_0^1\int_\Omega \rho_t\partial_t\varphi_t + J_t \cdot \nabla\varphi_t + \rho_tv_t^{wind} \cdot \nabla\varphi_t + f_t\varphi_t \,\mathrm{d}x\mathrm{d}t\\
-																  &+G(\varphi_t;\rho_0,\rho_1) + \int_0^1\int_\Omega \vartheta_t \cdot g_t + \rho_t\nabla \cdot \vartheta_t \,\mathrm{d}x\mathrm{d}t\\
+																  &+G(\varphi;\rho_0,\rho_1) + \int_0^1\int_\Omega \vartheta_t \cdot g_t + \rho_t\nabla \cdot \vartheta_t \,\mathrm{d}x\mathrm{d}t\\
 																  &+\lambda_t\left(\int_\Omega\rho_1\,\mathrm dx - \int_\Omega\rho_0\,\mathrm dx - \int_0^1\int_\Omega f_t\,\mathrm dx\mathrm dt\right)
 																  %&+\kappa_t\left(\int_\Omega\rho_1\,\mathrm{d}x - \int_\Omega\rho_0\,\mathrm{d}x - \int_0^1\int_\Omega f_t\,\mathrm{d}x\mathrm{d}t\right) %- \int_0^1\int_{\partial\Omega} \rho_t\vartheta_t \cdot n \,\mathrm{d}S\mathrm{d}t
 \end{align*}
@@ -153,7 +151,7 @@ This lets us write the Lagrangian of our model as
  $$
  \infsup{\substack{(\rho_t,J_t,f_t,g_t)\\\rho_0,\rho_1\geq0}}{(\varphi_t,\vartheta_t),\lambda_t} \mathcal{L}(\rho_t,J_t,f_t,g_t,\rho_0,\rho_1,\varphi_t,\vartheta_t, \lambda_t).
  $$
- The supremum over $(\varphi, \vartheta)$ enforces the weak constraints. If these constraints are satisfied, the Lagrangian reduces to the objective functional.
+ The supremum over $(\varphi, \vartheta, \lambda)$ is $+\infty$ unless the weak constraints hold. If these constraints are satisfied, the Lagrangian reduces to the objective functional.
 %where the admissible set for $(\rho_t, J_t, f_t,g_t)$ is given by 
 %$$
 %\mathcal{D}_{adm} = M_{[0,1]}^+(\Omega) \times M_{[0,1]}(\Omega, \mathbb{R}^d)\times M_{[0,1]}(\Omega)\times M_{[0,1]}(\Omega, \mathbb{R}^d).
@@ -204,7 +202,7 @@ $$
   %Using this relation we rewrite the problem as (noch erwähnen, dass *-1 weil inf sup exchange) 
 %\begin{align*}
 %	\supinf{(\rho_t,J_t,f_t,g_t)}{(\varphi_t,\vartheta_t, \kappa_t; \rho_t^*, J_t^*, f_t^*, g_t^*)} %\sup_{(\rho_t, J_t, f_t, \nabla\rho_t)}\inf_{(\varphi_t, \vartheta_t)} 
-%	&\int_0^1\int_{((0,1)\times\Omega)\setminus\Gamma} (F^{\alpha_f, \alpha_{dif}})^*(\rho_t^*, J_t^*, f_t^*, g_t^*)\,\mathrm{d}x\mathrm{d}t \\&+ \int_\Gamma (\overline{F}^{\alpha_f, \alpha_{dif}})^*(\rho_t^*, J_t^*, f_t^*, g_t^*)\,\mathrm{d}x\mathrm{d}t -G(\varphi_t) \\&+ \langle(\partial_t\varphi_t + \nabla\varphi_t \cdot v_t^{wind} - \rho_t^* -\nabla \cdot \vartheta_t, \nabla\varphi_t - J_t^*, \varphi_t - f_t^*, -\vartheta_t-g_t^*), (\rho_t, J_t, f_t, g_t)\rangle\\
+%	&\int_0^1\int_{((0,1)\times\Omega)\setminus\Gamma} (F^{\alpha_f, \alpha_{dif}})^*(\rho_t^*, J_t^*, f_t^*, g_t^*)\,\mathrm{d}x\mathrm{d}t \\&+ \int_\Gamma (\overline{F}^{\alpha_f, \alpha_{dif}})^*(\rho_t^*, J_t^*, f_t^*, g_t^*)\,\mathrm{d}x\mathrm{d}t -G(\varphi) \\&+ \langle(\partial_t\varphi_t + \nabla\varphi_t \cdot v_t^{wind} - \rho_t^* -\nabla \cdot \vartheta_t, \nabla\varphi_t - J_t^*, \varphi_t - f_t^*, -\vartheta_t-g_t^*), (\rho_t, J_t, f_t, g_t)\rangle\\
 %																	&-\kappa_t\left(\int_\Omega d\rho_1 - \int_\Omega d\rho_0 - \int_0^1\int_\Omega f_t\,\mathrm{d}x\mathrm{d}t\right).
 %\end{align*}
 
@@ -212,21 +210,21 @@ $$
  $$
 	 \iota_C(x) := \begin{cases} 0& x\in C,\\+\infty&\text{else}\end{cases}
  $$
- by 
+with 
  $$
- (F^{\alpha_f,\alpha_{dif}})^*(\rho_t^*, J_t^*, f_t^*, g_t^*) = \iota_{\left\{\rho_t^* + \frac{1}{2}\left(|J_t^*|^2 + \frac{|f_t^*|^2}{\alpha_f^2} + \frac{|g_t^*|^2}{\alpha_{dif}^2}\right) \leq 0\right\}}.
+ (F^{\alpha_f,\alpha_{dif}})^*(\rho_t^*, J_t^*, f_t^*, g_t^*) = \iota_{\left\{\rho_t^* + \frac{1}{2}\left(|J_t^*|^2 + \frac{|f_t^*|^2}{\alpha_f^2} + \frac{|g_t^*|^2}{\alpha_{dif}^2}\right) \leq 0\right\}}(x).
  $$
  The given set is calculated similarly to what we did for the classical Benamou-Brenier formulation meaning that %, where we wrote the term $\frac{|m|^2}{2\rho}$ as 
 % $$\sup_{(a,b)\in K}(a\rho + b \cdot m),\quad K := \{(a,b)\in \mathbb{R}\times \mathbb{R}^n \mid a + \frac{|b|^2}{2}\leq 0 \}.$$
  for fixed $\rho_t$, we maximize
  $$
- F^*(\rho_t^*, J_t^*, f_t^*, g_t^*) = \sup_{(\rho_t, J_t, f_t, g_t)} \left\{\rho_t\rho_t^* + J_t \cdot J_t^* + f_tf_t^*+ g_tg_t^* - \frac{|J_t|^2}{2\rho_t} - \alpha_f^2\frac{|f_t|^2}{2\rho_t} - \alpha_{dif}^2\frac{|g_t|^2}{2\rho_t}\right\}
+ F^*(\rho_t^*, J_t^*, f_t^*, g_t^*) = \sup_{(J_t, f_t, g_t)} \left\{\rho_t\rho_t^* + J_t \cdot J_t^* + f_tf_t^*+ g_t\cdot g_t^* - \frac{|J_t|^2}{2\rho_t} - \alpha_f^2\frac{|f_t|^2}{2\rho_t} - \alpha_{dif}^2\frac{|g_t|^2}{2\rho_t}\right\}
  $$
- separately in every variable. This is done by setting the derivative with respect to each primal variable to zero, since for each variable the set is concave. This leads to the component-wise computation
+ separately in every variable. This is done by setting the derivative with respect to each primal variable to zero, since for each variable the objective function is concave. For $\rho_t = 0$ only $J_t = f_t = g_t = 0$ are admissible. This leads to the component-wise computation
  $$
-	 \begin{cases} \frac{\partial}{\partial J_t}\,J_t \cdot J_t^* - \frac{|J_t|^2}{2\rho_t} \overset{!}{=} 0 \implies J_t = J_t^*\rho_t &\implies \sup_{J_t}\left\{ J_t \cdot J_t^* - \frac{|J_t|^2}{2\rho_t}\right\} = \frac{\rho_t|J_t^*|^2}{2}\\
-	 \frac{\partial}{\partial f_t}\, f_t \cdot f_t^* - \alpha_f^2\frac{|f_t|^2}{2\rho_t} \overset{!}{=} 0 \implies f_t = \frac{\rho_t}{\alpha_f^2}f_t^*&\implies \sup_{f_t}\left\{ f_t \cdot f_t^* - \alpha_f^2\frac{|f_t|^2}{2\rho_t}\right\} = \frac{\rho_t|f_t^*|^2}{2\alpha_f^2}\\
- \frac{\partial}{\partial g_t} g_t \cdot g_t^* - \alpha_{dif}^2\frac{|g_t|^2}{2\rho_t} \overset{!}{=} 0 \implies g_t = \frac{\rho_t}{\alpha_{dif}^2}g_t^* &\implies \sup_{g_t}\left\{ g_t\cdot g_t^* - \alpha_{dif}^2\frac{|g_t|^2}{2\rho_t}\right\} = \frac{\rho_t |g_t^*|^2}{2\alpha_{dif}^2}\end{cases}
+	 \begin{cases} \frac{\partial}{\partial J_t}\,J_t \cdot J_t^* - \frac{|J_t|^2}{2\rho_t} \overset{!}{=} 0 \implies J_t = J_t^*\rho_t &\implies \sup_{J_t}\left\{ J_t \cdot J_t^* - \frac{|J_t|^2}{2\rho_t}\right\} = \frac{\rho_t|J_t^*|^2}{2},\\
+	 \frac{\partial}{\partial f_t}\, f_t \cdot f_t^* - \alpha_f^2\frac{|f_t|^2}{2\rho_t} \overset{!}{=} 0 \implies f_t = \frac{\rho_t}{\alpha_f^2}f_t^*&\implies \sup_{f_t}\left\{ f_t \cdot f_t^* - \alpha_f^2\frac{|f_t|^2}{2\rho_t}\right\} = \frac{\rho_t|f_t^*|^2}{2\alpha_f^2},\\
+ \frac{\partial}{\partial g_t} g_t \cdot g_t^* - \alpha_{dif}^2\frac{|g_t|^2}{2\rho_t} \overset{!}{=} 0 \implies g_t = \frac{\rho_t}{\alpha_{dif}^2}g_t^* &\implies \sup_{g_t}\left\{ g_t\cdot g_t^* - \alpha_{dif}^2\frac{|g_t|^2}{2\rho_t}\right\} = \frac{\rho_t |g_t^*|^2}{2\alpha_{dif}^2}.\end{cases}
  $$
  Substituting these expressions into the definition of the convex conjugate yields
  \begin{equation}\label{eq:short}
@@ -236,7 +234,7 @@ $$
  \begin{align*}
  \left(\overline{F}^{\alpha_f, \alpha_{dif},\alpha_{inv}}\right)^*%(\rho_t^*, J_t^*, f_t^*, \nabla\rho_t^*) 
  = \sup_{(\rho_t, J_t, f_t, g_t)} 
- \Big\{ &\rho_t\rho_t^* + J_t \cdot J_t^* + f_tf_t^* + g_t\cdot g_t^* \\&- \frac{|J_t|^2}{2\rho_t} - \alpha_f^2\frac{|f_t|^2}{2\rho_t} - \alpha_{dif}^2\frac{|g_t|^2}{2\rho_t} - \frac{\alpha_{inv}^2}{2} |\rho_t - \rho_{data}|^2 \Big\} 
+ \Big\{ &\rho_t\rho_t^* + J_t \cdot J_t^* + f_tf_t^* + g_t\cdot g_t^* \\&- \frac{|J_t|^2}{2\rho_t} - \alpha_f^2\frac{|f_t|^2}{2\rho_t} - \alpha_{dif}^2\frac{|g_t|^2}{2\rho_t} - \frac{\alpha_{inv}^2}{2} |\rho_t - \rho_{data}|^2 \Big\},
 \end{align*} 
  we again evaluate the first derivative in each primal variable and the first optimality condition with respect to $\rho_t$ gives
  \begin{align*}
@@ -259,7 +257,7 @@ if $-\alpha_{inv}^2\rho_{data}\leq S(z^*)$%\rho^*+\frac{1}{2}\left(|J^*|^2+\frac
 %This now enables us to rewrite the objective functional as
 %\begin{align*}
 %	&\sup_{\rho_t, J_t, f_t, \nabla\rho_t}\inf_{\varphi_t, \vartheta_t, \rho_t^*, J_t^*, f_t^*, \nabla\rho_t} \int_{((0,1)\times\Omega)\setminus\Gamma} (F^{\alpha_f})^*(\rho_t^*, J_t^*, f_t^*, \nabla\rho_t^*) \,\mathrm{d}x\mathrm{d}t \\
-%	&+ \int_\Gamma (\overline{F}^{\alpha_f, \alpha_{dif}})^*\,\mathrm{d}x\mathrm{d}t + G(\varphi_t) \\
+%	&+ \int_\Gamma (\overline{F}^{\alpha_f, \alpha_{dif}})^*\,\mathrm{d}x\mathrm{d}t + G(\varphi) \\
 %	&+ \langle(\partial_t\varphi_t + \nabla\varphi_t \cdot v_t^{wind} - \rho_t^*, \nabla\varphi_t - J_t^*, \varphi_t- f_t^*), (\rho_t, J_t, f_t)\rangle_\Omega - \vartheta_t\left(\int_\Omega d\rho_1 - \int_\Omega d\rho_0 + \int_0^1\int_\Omega f_t\,\mathrm{d}x\mathrm{d}t\right)
 %\end{align*}
 %Das überarbeiten, da fehlt das Nabla!
@@ -286,10 +284,10 @@ Substituting these representations into the original Lagrangian and negating the
 %First, consider the case of prescribed endpoint densities. We obtain
 \begin{align}\label{eq:update2_alg}
 	%&-\infsup{(\rho_t,J_t,f_t,g_t)}{(\varphi,\vartheta)}\mathcal{L}(\rho_t,J_t,f_t,g_t,\varphi,\vartheta)\\
-	 &\supinf{\substack{(\rho_t,J_t,f_t,g_t)\\\rho_0,\rho_1\geq0}}{\substack{(\varphi,\vartheta),\lambda\\(\rho_t^*,J_t^*,f_t^*,g_t^*)}}\int_0^1\int_{\Omega\setminus\Gamma}(F^{\alpha_f,\alpha_{dif}})^*(\rho_t^*,J_t^*,f_t^*,g_t^*)\,\mathrm dx\,\mathrm dt\notag\\
+	-\infsup{\substack{(\varphi,\vartheta)\\\lambda}}{\substack{(\rho_t,J_t,f_t,g_t)\\\rho_0,\rho_1\geq0}} \mathcal{L}=  &\supinf{\substack{(\rho_t,J_t,f_t,g_t)\\\rho_0,\rho_1\geq0}}{\substack{(\varphi,\vartheta),\lambda\\(\rho_t^*,J_t^*,f_t^*,g_t^*)}}\int_0^1\int_{\Omega\setminus\Gamma}(F^{\alpha_f,\alpha_{dif}})^*(\rho_t^*,J_t^*,f_t^*,g_t^*)\,\mathrm dx\,\mathrm dt\notag\\
 	&+\int_0^1\int_\Gamma \left(\overline{F}^{\alpha_f,\alpha_{dif},\alpha_{inv}}\right)^*(\rho_t^*,J_t^*,f_t^*,g_t^*)\,\mathrm dx\,\mathrm dt\notag\\
-	&-G(\varphi_t;\rho_0,\rho_1)-\lambda\left(\int_\Omega\rho_1 \,\mathrm dx-\int_\Omega\rho_0 \,\mathrm dx  -\int_0^1\int_\Omega f_t \,\mathrm dx\mathrm dt\right)\notag\\
-	&+\Big((\partial_t\varphi + \nabla\varphi\cdot v_t^{wind}-\rho_t^*-\nabla\cdot\vartheta, \nabla\varphi-J_t^*, \varphi-f_t^*,-\vartheta-g_t^*)\cdot (\rho_t,J_t,f_t,g_t)\Big).
+	&-G(\varphi;\rho_0,\rho_1)-\lambda_t\left(\int_\Omega\rho_1 \,\mathrm dx-\int_\Omega\rho_0 \,\mathrm dx  -\int_0^1\int_\Omega f_t \,\mathrm dx\mathrm dt\right)\\
+	&+\Big(\big\langle(\partial_t\varphi + \nabla\varphi\cdot v_t^{wind}-\rho_t^*-\nabla\cdot\vartheta, \nabla\varphi-J_t^*, \varphi-f_t^*,-\vartheta-g_t^*),(\rho_t,J_t,f_t,g_t)\big\rangle\Big)\notag.
 \end{align}
 %If both endpoint densities are unknown, we additionally incorporate the non-negativity constraints using their convex representations derived above. Negating the resulting terms yields
 %\begin{align*}
@@ -303,7 +301,7 @@ Substituting these representations into the original Lagrangian and negating the
 %For augmentation parameters $r_1,r_2>0$, where $r_1$
 %is associated with the four components of the scalar product in \eqref{eq:update2_alg} and $r_2$
 %with the endpoint constraints, we define
-For a regularization parameter $r_1>1$ we obtain the augmented Lagrangian
+For a regularization parameter $r_1>0$ we obtain the augmented Lagrangian
 \begin{align}
     &\mathcal{L}_{aug}
     \big(
@@ -321,8 +319,8 @@ For a regularization parameter $r_1>1$ we obtain the augmented Lagrangian
     \,\mathrm dx\,\mathrm dt
     \notag\\
     &+
-	\Big(
-		(\partial_t\varphi_t + \nabla\varphi_t\cdot v_t^{wind}-\rho_t^*-\nabla\cdot\vartheta_t,\nabla\varphi_t-J_t^*,\varphi_t-f_t^*,-\vartheta_t-g_t^*)\cdot(\rho_t,J_t,f_t,g_t)\Big)
+	\Big(\big\langle
+		(\partial_t\varphi_t + \nabla\varphi_t\cdot v_t^{wind}-\rho_t^*-\nabla\cdot\vartheta_t,\nabla\varphi_t-J_t^*,\varphi_t-f_t^*,-\vartheta_t-g_t^*),(\rho_t,J_t,f_t,g_t)\big\rangle\Big)
         %\begin{pmatrix}
          %   \partial_t\varphi
           %  +\nabla\varphi\cdot v_t^{wind}
@@ -347,7 +345,7 @@ For a regularization parameter $r_1>1$ we obtain the augmented Lagrangian
         -\nabla\cdot\vartheta_t
 	\rVert^2+\lVert\nabla\varphi_t-J_t^*\rVert^2+\lVert\varphi_t-f_t^*\rVert^2 +\lVert-\vartheta_t-g_t^*\rVert^2\right)
     \notag\\
-	&-G(\varphi_t;\rho_0,\rho_1) - \lambda_t\left(\int_\Omega\rho_1\,\mathrm dx - \int_\Omega\rho_0\,\mathrm dx-\int_0^1\int_\Omega f_t\,\mathrm dx\mathrm dt\right).
+	&-G(\varphi;\rho_0,\rho_1) - \lambda_t\left(\int_\Omega\rho_1\,\mathrm dx - \int_\Omega\rho_0\,\mathrm dx-\int_0^1\int_\Omega f_t\,\mathrm dx\mathrm dt\right).
     %&+
     %\iota_{L^2_-(\Omega)}(\rho_0^*)
     %+\iota_{L^2_-(\Omega)}(\rho_1^*)
@@ -370,13 +368,12 @@ For a regularization parameter $r_1>1$ we obtain the augmented Lagrangian
     %\right\|_{L^2(\Omega)}^2.
     \label{eq:inverse-augmented-lagrangian}
 \end{align}
-To solve this problem numerically, we adapt the ALG2 algorithm introduced in Section 3.4 to the augmented Lagrangian \eqref{eq:inverse-augmented-lagrangian}. The resulting scheme consists of a coupled minimization with respect to $(\varphi,\vartheta)$, a minimization with respect to the splitting variables, and a subsequent update of the primal variables.
-\newpage
+To solve this problem numerically, we adapt the ALG2 algorithm introduced in Section \ref{sec:alg2} to the augmented Lagrangian \eqref{eq:inverse-augmented-lagrangian}. The resulting scheme consists of a coupled minimization with respect to $(\varphi,\vartheta)$, a minimization with respect to the dual variables, and a subsequent update of the primal variables.
 
 %For a regulization parameter $r_1>0$ we obtain the Augmented Lagrangian defined as
 %\begin{align*}
 %	&\mathcal{L}_{aug}(\rho_t, J_t, f_t, g_t, \varphi_t,\vartheta_t,\rho_t^*,J_t^*,f_t^*,g_t^*):=\int_{((0,1)\times\Omega)\setminus\Gamma} (F^{\alpha_f,\alpha_{dif}})^*(\rho_t^*,J_t^*,f_t^*,g_t^*)\,\mathrm{d}x\mathrm{d}t \\
-%	&+ \int_\Gamma(\overline{F}^{\alpha_f,\alpha_{dif}})^*(\rho_t^*,J_t^*,f_t^*,g_t^*)\,\mathrm{d}x\mathrm{d}t -G(\varphi_t)\\ &+ \langle (\partial_t\varphi_t + \nabla\varphi_t\cdot v_t^{wind} - \rho_t^* - \nabla \cdot \vartheta_t, \nabla\varphi_t - J_t^*, \varphi_t - f_t^*, -\vartheta_t-g_t^*), (\rho_t,J_t, f_t, g_t)\rangle\\
+%	&+ \int_\Gamma(\overline{F}^{\alpha_f,\alpha_{dif}})^*(\rho_t^*,J_t^*,f_t^*,g_t^*)\,\mathrm{d}x\mathrm{d}t -G(\varphi)\\ &+ \langle (\partial_t\varphi_t + \nabla\varphi_t\cdot v_t^{wind} - \rho_t^* - \nabla \cdot \vartheta_t, \nabla\varphi_t - J_t^*, \varphi_t - f_t^*, -\vartheta_t-g_t^*), (\rho_t,J_t, f_t, g_t)\rangle\\
 %	&+ \frac{r_1}{2} \lvert \partial_t\varphi_t + \nabla\varphi_t \cdot v_t^{wind} - \rho_t^* -\nabla \cdot \vartheta_t\rvert^2 +\frac{r_1}{2} (\lvert \nabla\varphi_t - J_t^*\rvert^2 + \lvert \varphi_t - f_t^*\rvert^2 + \lvert -\vartheta_t - g_t^*\rvert^2)\\
 %	&+ \kappa_t\left(\int_\Omega \rho_1\,\mathrm{d}x - \int_\Omega\rho\,\mathrm{d}x- \int_0^1\int_\Omega f_t\,\mathrm{d}x\mathrm{d}t\right)
 %\end{align*}
@@ -393,7 +390,7 @@ To solve this problem numerically, we adapt the ALG2 algorithm introduced in Sec
 %	&z_m^* := (\rho_{m}^*, J_m^*, f_m^*, g_m^*)
 %\end{align*}
 \subsection{Algorithm}
-Throughout the following derivation, the subscript $m$ denotes the iteration index, whereas $t$ denotes the time variable. \\
+Throughout the following derivation, the subscript $m$ denotes the iteration index, whereas $t$ denotes the time variable. 
 \paragraph{Step 1: Update of $(\varphi_t, \vartheta_t)$}
 
 Keeping all other variables fixed at their current iterates, we minimize $\mathcal{L}_{aug}$ with respect to $(\varphi,\vartheta)$. Since the augmented Lagrangian is quadratic in these variables, we obtain
@@ -402,8 +399,8 @@ $$
 $$
 by calculating the first variation with respect to both variables and setting it equal to zero. In particular we aim to evaluate the perturbation for all $\psi\in H^1((0,1)\times\Omega)$ and $\zeta\in L^2(0,1;H_0(\operatorname{div};\Omega))$
 \begin{align*}
-\frac{d}{d\varepsilon}\mathcal{L}_{aug}(\varphi_t + \varepsilon\psi_t)\Big\lvert_{\varepsilon = 0} = 0,\\
-	\frac{d}{d\varepsilon}\mathcal{L}_{aug}(\vartheta_t + \varepsilon\zeta_t)\Big\lvert_{\varepsilon = 0} = 0.
+\frac{\mathrm d}{\mathrm d\varepsilon}\mathcal{L}_{aug}(\varphi_t + \varepsilon\psi_t)\Big\lvert_{\varepsilon = 0} = 0,\\
+	\frac{\mathrm d}{\mathrm d\varepsilon}\mathcal{L}_{aug}(\vartheta_t + \varepsilon\zeta_t)\Big\lvert_{\varepsilon = 0} = 0.
 \end{align*}
 For a more concise representation we define
 \begin{align*}
@@ -412,7 +409,7 @@ For a more concise representation we define
 and look at each summand individually. 
 The linear terms yield
 $$
-\langle\partial_t\psi_t +\nabla\psi_t\cdot v_t^{wind}-\nabla\cdot\zeta_t,\rho_m\rangle + \langle \nabla\psi_t,J_m\rangle+\langle\psi_t,f_m\rangle-\langle\zeta_t,g_m\rangle.
+\langle\partial_t\psi_t +\nabla\psi_t\cdot v_t^{wind}-\nabla\cdot\zeta_t,\rho_m\rangle + \langle \nabla\psi_t,J_m\rangle+\langle\psi_t,f_m\rangle-\langle\zeta_t,g_m\rangle - G(\psi; \rho_{0,m}, \rho_{1,m}).
 $$
 For the quadratic terms, we use the identity
 $$
@@ -432,12 +429,12 @@ Applying this gives
 Grouping all terms containing the unknowns $\varphi_{m+1}$ and $\vartheta_{m+1}$ yields the bilinear form
 \begin{align*}
 	A\big((\varphi,\vartheta),(\psi,\zeta)\big) := &r_1\Big[\big\langle\partial_t\varphi + \nabla\varphi\cdot v_t^{wind}-\nabla\cdot\vartheta,\,\partial_t \psi + \nabla\psi\cdot v_t^{wind}-\nabla\cdot\zeta\big\rangle\\
-												   &+\langle\nabla\varphi,\nabla\psi\rangle + \langle\varphi,\psi\rangle + \langle\vartheta,\zeta\rangle\Big]
+												   &+\langle\nabla\varphi,\nabla\psi\rangle + \langle\varphi,\psi\rangle + \langle\vartheta,\zeta\rangle\Big].
 %												   &+r_2\int_\Omega\big(\varphi(0,\cdot)\psi(0,\cdot)+\varphi(1,\cdot)\psi(1,\cdot)\big)\,\mathrm dx.
 \end{align*}
 The corresponding linear form is given by 
 \begin{align*}
-	F_m(\psi,\zeta) := &\langle\partial_t\psi + \nabla\psi\cdot v_t^{wind}-\nabla\cdot\zeta, r_1\rho_m^*-\rho_m\rangle\\
+	\ell_m(\psi,\zeta) := &\langle\partial_t\psi + \nabla\psi\cdot v_t^{wind}-\nabla\cdot\zeta, r_1\rho_m^*-\rho_m\rangle\\
 					   &+\langle\nabla\psi,r_1J_m^*-J_m\rangle + \langle\psi,r_1f_m^*-f_m\rangle + \langle\zeta,g_m-r_1g_m^*\rangle\\
 					   &+G(\psi;\rho_{0,m},\rho_{1,m}).
 					   %&+\int_\Omega(r_2\rho_{0,m}^*-\rho_{0,m})\psi(0,\cdot)\,\mathrm dx\\
@@ -445,7 +442,7 @@ The corresponding linear form is given by
 \end{align*}
 Hence, we obtain the new iterates by solving the variational problem
 \begin{equation}\label{eq:Update1}
-	A\big((\varphi_{m+1},\vartheta_{m+1}),(\psi,\zeta)\big) = F_m(\psi,\zeta)
+	A\big((\varphi_{m+1},\vartheta_{m+1}),(\psi,\zeta)\big) = \ell_m(\psi,\zeta)
 \end{equation}
 for all admissible test functions $(\psi,\zeta)$. 
 
@@ -454,13 +451,13 @@ We next minimize $\mathcal L_{aug}$ with respect to $\lambda$. For that, differe
 $$
 -\int_\Omega\rho_{1,m}\,\mathrm dx + \int_\Omega \rho_{0,m}\,\mathrm dx + \int_0^1\int_\Omega f_m\,\mathrm dx\mathrm dt.
 $$
-Since we want to minimize $\lambda$, we use a gradient descent step with stepsize $r_1$ that reads
+Since $\mathcal{L}_{aug}$ is affine in $\lambda_t$, we use a gradient descent step with step size $r_1$ that reads
 $$
 \lambda_{m+1} = \lambda_m + r_1\left(\int_\Omega\rho_{1,m}\,\mathrm dx - \int_\Omega \rho_{0,m}\,\mathrm dx - \int_0^1\int_\Omega f_m\,\mathrm dx\mathrm dt\right).
 $$
-\paragraph{Step 2: Update of $(\rho_t^*, J_t^*, f_t^*, g^*)$}
+\paragraph{Step 2: Update of $(\rho_t^*, J_t^*, f_t^*, g_t^*)$}
 
-We now minimize the augmented Lagrangian with respect to the dual variables. To shorten notation, we introduce the notation
+We now minimize the augmented Lagrangian with respect to the dual variables. To shorten notation, we set
 \begin{align*}
 	\eta_{\rho^*} &:=\partial_t\varphi_{m+1}+\nabla\varphi_{m+1}\cdot v_t^{wind}-\nabla\cdot\vartheta_{m+1}+\frac{\rho_m}{r_1},\\
 	\eta_{J^*}&:=\nabla\varphi_{m+1}+\frac{J_m}{r_1},\\
@@ -471,7 +468,7 @@ We further write
 $$
 \eta_\Omega:=(\eta_{\rho^*}, \eta_{J^*},\eta_{f^*},\eta_{g^*}),\quad z^*:=(\rho^*,J^*,f^*,g^*).
 $$
-The minimization separates into the update outside the measurement curve, data-fitting update on $\Gamma$ and the endpoint dual variables. 
+The minimization separates into the update outside the measurement curve and data-fitting update on $\Gamma$. 
 \paragraph{Step 2a: Update Outside the Measurement Curve}
 
 We recall the convex conjugate of $F^{\alpha_f,\alpha_{dif}}$ to be the indicator function of the set
@@ -484,7 +481,7 @@ Neglecting terms independent of the dual variables, the pointwise minimization p
 \end{equation}
 Thus, $z_{m+1}^*$ is the Euclidean projection of $\eta_\Omega$ onto $C$. If $\eta_\Omega\in C$, the minimizer is simply $z_{m+1}^* = \eta_\Omega$. Otherwise, the constraint is active. Introducing the Lagrange multiplier $\mu>0$ for this constraint and dividing by $r_1$, %, after dividing the objective on $C$ by $r_1$, we obtain 
 %$$
-the new Lagrangian for this problem is
+we obtain
 \begin{align*}
 	\mathcal{L}(\rho_t^*, J_t^*, f_t^*, g_t^*, \mu) &= \frac{1}{2}(|\rho^*-\eta_{\rho^*}|^2 + |J^* - \eta_{J^*}|^2 + |f^*-\eta_{f^*}|^2 + |g^* - \eta_{g^*}|^2) \\&+ \mu\rho^* + \frac{\mu}{2}\left(|J^*|^2 + \frac{|f^*|^2}{\alpha_f^2} + \frac{|g^*|^2}{\alpha_{dif}^2}\right)
 \end{align*}
@@ -507,7 +504,7 @@ $$
 $$
 Substituting this expression into 
 $$
-\min_{x,y,u} \frac{1}{2}\left[ \left( -\frac{1}{2}\left(x^2 + \frac{y^2}{\alpha_f^2}+\frac{u^2}{\alpha_{dif}^2}\right) - \eta_{\rho^*}\right)^2 + (x-\lvert \eta_{J^*}\rvert)^2 + (y-\lvert\eta_{f^*}\rvert)^2 + (u- \lvert \eta_{g^*}\rvert)^2 \right]
+\min_{x,y,u \geq 0} \frac{1}{2}\left[ \left( -\frac{1}{2}\left(x^2 + \frac{y^2}{\alpha_f^2}+\frac{u^2}{\alpha_{dif}^2}\right) - \eta_{\rho^*}\right)^2 + (x-\lvert \eta_{J^*}\rvert)^2 + (y-\lvert\eta_{f^*}\rvert)^2 + (u- \lvert \eta_{g^*}\rvert)^2 \right]
 $$
 and taking the derivatives with respect to $x,y$ and $u$ yields the equations
 \begin{align*}
@@ -540,9 +537,9 @@ $$
 	1\\J^*\\
 	\frac{f^*}{\alpha_f^2}\\
 	\frac{g^*}{\alpha_{dif}^2}
-	\end{pmatrix}
+	\end{pmatrix}.
 $$
-and we solve
+We aim to solve
 %just need to solve 
 $$
 %\begin{pmatrix}
@@ -562,7 +559,7 @@ g^*-\eta_{g^*}
 \end{pmatrix}
 = \begin{pmatrix}
 0\\0\\0\\0
-\end{pmatrix}
+\end{pmatrix}.
 $$
 
 %\paragraph{Step 2c: Update of Endpoint Dual Variables}
@@ -583,7 +580,7 @@ $$
 %	\rho_{1,m+1}^*&=\min\left\{0,-\varphi_{m+1}(1,\cdot)+\frac{\rho_{1,m}}{r_2}\right\}.
 %\end{align*}
 
-\paragraph{Step 3:Update $(\rho_t, J_t, f_t, g_t,\rho_0,\rho_1)$}
+\paragraph{Step 3: Update of $(\rho_t, J_t, f_t, g_t,\rho_0,\rho_1)$}
 
 Finally, we update the primal variables while keeping the newly computed multipliers $(\varphi_{m+1},\vartheta_{m+1})$ and dual variables fixed. Since the augmented Lagrangian is affine in the primal variables, we perform a gradient ascent step. Using the step size $r_1$ we obtain
 
@@ -595,14 +592,14 @@ Finally, we update the primal variables while keeping the newly computed multipl
 \begin{align*}
 	&\rho_{m+1} := \rho_m + r_1 \left(\partial_t\varphi_{m+1} + \nabla\varphi_{m+1} \cdot v_t^{wind} - \rho_{m+1}^* - \nabla \cdot \vartheta_{m+1}\right)\\
 	&J_{m+1} := J_m + r_1(\nabla\varphi_{m+1} - J_{m+1}^*)\\
-	&f_{m+1} := f_m + r_1(\varphi_{m+1} - f_{m+1}^*)\\% + \vartheta_t\\
+	&f_{m+1} := f_m + r_1(\varphi_{m+1} - f_{m+1}^* + \lambda_{m+1}) \\
 	&g_{m+1} := g_m + r_1 (-\vartheta_{m+1} - g_{m+1}^*).
 \end{align*}
 
 Analogously, using the step size $r_1$ for the endpoints and ensuring non-negativity, we obtain
 \begin{align*}
-	\rho_{0,m+1} &:= \max\{0,\rho_{0,m} + r_1(\varphi_{0, m+1} + \lambda_{m+1})\}\\
-\rho_{1,m+1} &:= \max\{0, \rho_{1,m} - r_1(\varphi_{1,m+1} + \lambda_{m+1}\}
+	\rho_{0,m+1} &:= \max\{0,\rho_{0,m} + r_1(\varphi_{0, m} + \lambda_{m+1})\}\\
+\rho_{1,m+1} &:= \max\{0, \rho_{1,m} - r_1(\varphi_{1,m} + \lambda_{m+1})\}
 \end{align*}
 %\begin{align*}
 %	\rho_{0,m+1} &:= \rho_{0,m}+r_2\left(\varphi_{m+1}(0,\cdot)-\rho_{0,m+1}^*\right),\\
@@ -617,9 +614,9 @@ Analogously, using the step size $r_1$ for the endpoints and ensuring non-negati
 For the algorithm, we calculate an error-term for a stopping criterion. It is defined by
 \begin{align*}
 	err^{ALG} := \max\Big\{ &\left|\partial_t\varphi_{m+1}+ v_t^{wind}\cdot\nabla\varphi_{m+1}-\nabla\cdot\vartheta_{m+1}-\rho_{m+1}^*\right|_\infty,\\
-							&\left|\nabla\varphi_{m+1}-J_{m+1}^*\right|_\infty,\left|\varphi_{m+1}-f_{m+1}^*\right|_\infty, \left|-\vartheta_{m+1}-g_{m+1}^*\right|_\infty,
+							&\left|\nabla\varphi_{m+1}-J_{m+1}^*\right|_\infty,\left|\varphi_{m+1}-f_{m+1}^*\right|_\infty, \left|-\vartheta_{m+1}-g_{m+1}^*\right|_\infty,\\
 							%&\left|\varphi_{m+1}(0,\cdot)-\rho_{0,m+1}^*\right|_\infty, \left|-\varphi_{m+1}(1,\cdot)-\rho_{1,m+1}^*\right|_\infty,\\
-						r_1|z_{m+1}^*-z_m^*|_\infty\Big\}. %r_2\left|\rho_{0,m+1}^*-\rho_{0,m}^*\right|_\infty, r_2\left|\rho_{1,m+1}^*-\rho_{1,m}^*\right|_\infty\Big\}.
+							 &\left|\int\rho_{1,m+1} -\int\rho_{0,m+1} -\int\int f_{m+1}\right|,r_1|z_{m+1}^*-z_m^*|_\infty\Big\}. %r_2\left|\rho_{0,m+1}^*-\rho_{0,m}^*\right|_\infty, r_2\left|\rho_{1,m+1}^*-\rho_{1,m}^*\right|_\infty\Big\}.
 \end{align*}
 Here $|\cdot|_\infty$ denotes the maximum norm of the respective discrete representation, where the maximum is taken over the components for a tuple.
 \begin{algorithm}
@@ -627,11 +624,12 @@ Here $|\cdot|_\infty$ denotes the maximum norm of the respective discrete repres
 	\begin{algorithmic}
 		\State Initialize primal and dual variables
 		\State $m\gets0$
+		\State $err_{ALG} \gets\infty$
 		\While{$m< it_{max}^{ALG}$ and $err^{ALG} > tol$}
 
 		\State Solve \eqref{eq:Update1} for $(\varphi_{m+1},\vartheta_{m+1})$%$A(\phi_{m+1}) = F^m$ for $\phi_{m+1}$
 
-		%Update $\vartheta_{m+1}$
+		\State Update $\lambda_{m+1}$ as in Step 1b
 
 		\State $\eta_{\rho^*} \gets \partial_t\varphi_{m+1} + \nabla\varphi_{m+1}\cdot v_t^{wind}-\nabla\cdot\vartheta_{m+1}+\rho_m/r_1$
 
