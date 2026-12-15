@@ -66,16 +66,6 @@ $X$ be a locally compact Hausdorff space
 equipped with its Borel $\sigma$-algebra
 $\mathcal{B}(X)$.
 
-%A measurable set $A$ is called a
-%\emph{$\mu$-null set} if $\mu(A)=0$.
-%For a signed measure, null sets will be
-%understood with respect to its total
-%variation, defined below.
-
-%For the remainder of this subsection, let
-%$X$ be a locally compact Hausdorff space
-%equipped with its Borel $\sigma$-algebra
-%$\mathcal{B}(X)$.
 
 \begin{definition}[Radon Measure]
     A positive Borel measure $\mu$ on $X$
@@ -102,7 +92,7 @@ $\mathcal{B}(X)$.
     \emph{total variation measure} is defined by
     \[
         |\mu|(A)
-        :=\sup\left\{
+        \coloneqq \sup\left\{
             \sum_{i=1}^{n}|\mu(A_i)|
             \;\middle|\;
             %\begin{array}{l}
@@ -116,7 +106,7 @@ $\mathcal{B}(X)$.
     The corresponding \emph{total variation norm}
     is given by
     \[
-        \|\mu\|_{\mathrm{TV}}:=|\mu|(X).
+        \|\mu\|_{\mathrm{TV}}\coloneqq |\mu|(X).
     \]
 \end{definition}
 The total variation is a positive measure
@@ -173,7 +163,7 @@ the absolutely continuous part.
     \]
 
     Furthermore, there exists a function
-    $f\in L^1(X,\mu)$, unique
+    $f\in \mathrm L^1(X,\mu)$, unique
     $\mu$-almost everywhere, satisfying
     \[
         \nu_{\mathrm{ac}}(A)
@@ -208,13 +198,13 @@ of measures used in the following chapters.
     We further define
     \[
         \mathcal{M}_+(X)
-        :=\{\mu\in\mathcal{M}(X):
+        \coloneqq \{\mu\in\mathcal{M}(X):
              \mu\geq 0\}
     \]
     and
     \[
         \mathscr{P}(X)
-        :=\{\mu\in\mathcal{M}_+(X):
+        \coloneqq \{\mu\in\mathcal{M}_+(X):
              \mu(X)=1\}.
     \]
     For $m\in\mathbb{N}$, the space of
@@ -222,7 +212,7 @@ of measures used in the following chapters.
     measures is denoted by
     \[
         \mathcal{M}(X;\mathbb{R}^m)
-        :=\bigl(\mathcal{M}(X)\bigr)^m.
+        \coloneqq \bigl(\mathcal{M}(X)\bigr)^m.
     \]
 \end{definition}
 
@@ -239,7 +229,7 @@ $\lambda\in[0,1]$,
 
 Vector-valued measures are useful for describing transport fluxes. In particular, if $X\subseteq \mathbb{R}^n$ and $J\in L^1(X; \mathbb{R}^m)$, then $J$ induces a vector-valued measure by
 $$
-J(A):=\int_A J(x)\,\mathrm dx,\qquad A\in\mathcal{B}(X).
+J(A)\coloneqq \int_A J(x)\,\mathrm dx,\qquad A\in\mathcal{B}(X).
 $$
 
 \subsection{Foundations of Functional Analysis}
@@ -270,13 +260,13 @@ transport problem. The presentation of the following results is mainly based on 
     Let $V$ be a normed vector space. Its
     \emph{dual space} is defined by
     \[
-        V^*:=\{F:V\to\mathbb{R}
+        V^*\coloneqq \{F:V\to\mathbb{R}
         \mid F\text{ is linear and continuous}\}.
     \]
     The dual norm is given by
     \[
         \|F\|_{V^*}
-        :=\sup_{\|v\|_V\leq 1}|F(v)|.
+        \coloneqq \sup_{\|v\|_V\leq 1}|F(v)|.
     \]
     For $F\in V^*$ and $v\in V$, we denote
     the duality pairing by
@@ -429,14 +419,14 @@ set. We recall the Lebesgue and Sobolev
 spaces used in weak formulations of partial
 differential equations.
 
-\begin{definition}[$L^p$ Spaces]
+\begin{definition}[$\mathrm{L}^p$ Spaces]
     For $1\leq p<\infty$, the space
-    $L^p(\Omega)$ consists of equivalence
+    $\mathrm{L}^p(\Omega)$ consists of equivalence
     classes of measurable functions
     $u:\Omega\to\mathbb{R}$ satisfying
     \[
-        \|u\|_{L^p(\Omega)}
-        :=\left(\int_\Omega |u|^p
+        \|u\|_{\mathrm{L}^p(\Omega)}
+        \coloneqq \left(\int_\Omega |u|^p
         \,\mathrm{d}x\right)^{1/p}<\infty.
     \]
     The space $L^\infty(\Omega)$ consists
@@ -444,18 +434,18 @@ differential equations.
     functions with norm
     \[
         \|u\|_{L^\infty(\Omega)}
-        :=\operatorname*{ess\,sup}_{x\in\Omega}
+        \coloneqq \operatorname*{ess\,sup}_{x\in\Omega}
         |u(x)|.
     \]
 \end{definition}
 
-The spaces $L^p(\Omega)$ are Banach spaces
+The spaces $\mathrm{L}^p(\Omega)$ are Banach spaces
 for $1\leq p\leq\infty$. In particular,
-$L^2(\Omega)$ is a Hilbert space with
+$\mathrm{L}^2(\Omega)$ is a Hilbert space with
 inner product
 \[
-    \langle u,v\rangle_{L^2(\Omega)}
-    :=\int_\Omega uv\,\mathrm{d}x.
+    \langle u,v\rangle_{\mathrm{L}^2(\Omega)}
+    \coloneqq \int_\Omega uv\,\mathrm{d}x.
 \]
 \begin{definition}[Weak Derivative]
     Let $u\in L^1_{\mathrm{loc}}(\Omega)$.
@@ -482,8 +472,8 @@ the basis for the definition of Sobolev spaces.
     space $W^{1,p}(\Omega)$ is defined by
     \[
         W^{1,p}(\Omega)
-        :=\{u\in L^p(\Omega):
-        \partial_i u\in L^p(\Omega),
+        \coloneqq \{u\in \mathrm{L}^p(\Omega):
+        \partial_i u\in \mathrm{L}^p(\Omega),
         \ i=1,\ldots,d\},
     \]
     where the derivatives are understood
@@ -493,16 +483,16 @@ the basis for the definition of Sobolev spaces.
     with the norm
     \[
         \|u\|_{W^{1,p}(\Omega)}
-        :=
+        \coloneqq 
         \left(
-        \|u\|_{L^p(\Omega)}^p+
-        \|\nabla u\|_{L^p(\Omega)}^p
+        \|u\|_{\mathrm{L}^p(\Omega)}^p+
+        \|\nabla u\|_{\mathrm{L}^p(\Omega)}^p
         \right)^{1/p}.
     \]
 
     In particular, we write
     \[
-        H^1(\Omega):=W^{1,2}(\Omega).
+        H^1(\Omega)\coloneqq W^{1,2}(\Omega).
     \]
 \end{definition}
 
@@ -515,22 +505,14 @@ with inner product
     \left(uv+\nabla u\cdot\nabla v\right)
     \,\mathrm{d}x.
 \]
-We denote by $H_0^1(\Omega)$ the closure
-of $C_c^\infty(\Omega)$ in $H^1(\Omega)$.
-Its dual space is denoted by
-\[
-    H^{-1}(\Omega):=(H_0^1(\Omega))^*.
-\]
-%In general, this space is distinct from
-%$(H^1(\Omega))^*$. 
 Finally, for a vector field
-$J\in L^2(\Omega;\mathbb{R}^d)$, we define
+$J\in \mathrm{L}^2(\Omega;\mathbb{R}^d)$, we define
 \[
     H(\operatorname{div};\Omega)
-    :=
+    \coloneqq 
     \left\{
-        J\in L^2(\Omega;\mathbb{R}^d):
-        \nabla\cdot J\in L^2(\Omega)
+        J\in \mathrm{L}^2(\Omega;\mathbb{R}^d):
+        \nabla\cdot J\in \mathrm{L}^2(\Omega)
     \right\},
 \]
 where the divergence is understood in
@@ -552,12 +534,12 @@ convex duality and the characterization of solutions
 through saddle points and Lagrange multipliers.
 The direct method of the calculus of variations
 provides a fundamental approach to establishing
-the existence of minimizers. The presentation of the following results is mainly based on \cite{rockafellar}. 
+the existence of minimizers. The presentation of the following results is mainly based on \cite{Opti}. 
 
 \begin{definition}[Proper Functionals]
 	A functional $F:V\to(-\infty,\infty]$ is called \emph{proper} if its effective domain 
 	$$
-	\operatorname{dom}(F) := \{u\in V: F(u)<\infty\}
+	\operatorname{dom}(F) \coloneqq  \{u\in V: F(u)<\infty\}
 	$$
 is non-empty.
 \end{definition}
@@ -637,7 +619,7 @@ on a convex admissible set.
     and convex. The \emph{subdifferential}
     of $F$ at $u\in V$ is
     \[
-        \partial F(u):=
+        \partial F(u)\coloneqq 
         \left\{
             p\in V^*:
             F(v)\geq F(u)
@@ -664,7 +646,7 @@ only if
     functional. Its \emph{convex conjugate}
     $F^*:V^*\to(-\infty,\infty]$ is defined by
     \[
-        F^*(p):=
+        F^*(p)\coloneqq 
         \sup_{u\in V}
         \left\{
             \langle p,u\rangle_{V^*\times V}
@@ -719,7 +701,7 @@ $b\in Y$, and $F:V\to(-\infty,\infty]$ is proper and convex.
     the constrained optimization problem is
     \[
         \mathcal{L}(u,p)
-        :=
+        \coloneqq 
         F(u)+\langle p,Au-b\rangle_{Y^*\times Y},
     \]
     where $p\in Y^*$ is called a
@@ -776,7 +758,7 @@ can be augmented by a quadratic penalty term.
     is defined by
     \[
         \mathcal{L}_r(u,p)
-        :=
+        \coloneqq 
         F(u)
         +\langle p,Au-b\rangle_Y
         +\frac{r}{2}\|Au-b\|_Y^2.
