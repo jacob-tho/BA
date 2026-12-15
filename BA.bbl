@@ -26,11 +26,15 @@
          giveni={G\bibinitperiod\bibinitdelim B\bibinitperiod},
       }}%
     }
+    \list{publisher}{1}{%
+      {John Wiley \& Sons}%
+    }
     \strng{namehash}{FGB1}
     \strng{fullhash}{FGB1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
     \field{labelalpha}{Fol99}
+    \field{edition}{2}
     \field{title}{Real Analysis: Modern Techniques and Their Applications}
     \field{year}{1999}
   \endentry
@@ -44,48 +48,89 @@
          giveni={H\bibinitperiod\bibinitdelim W\bibinitperiod},
       }}%
     }
+    \list{publisher}{1}{%
+      {Springer}%
+    }
     \strng{namehash}{AHW1}
     \strng{fullhash}{AHW1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
     \field{labelalpha}{Alt99}
+    \verb{doi}
+    \verb 10.1007/978-3-662-08387-1
+    \endverb
+    \field{edition}{3}
     \field{title}{Lineare Funktionalanalysis}
+    \list{location}{1}{%
+      {Berlin, Heidelberg}%
+    }
     \field{year}{1999}
   \endentry
 
-  \entry{rockafellar}{book}{}{}
-    \name{author}{1}{}{%
-      {{hash=RRT}{%
-         family={Rockafellar},
-         familyi={R\bibinitperiod},
-         given={Ralph\bibnamedelima Tyrell},
-         giveni={R\bibinitperiod\bibinitdelim T\bibinitperiod},
+  \entry{Opti}{book}{}{}
+    \name{author}{2}{}{%
+      {{hash=EI}{%
+         family={Ekeland},
+         familyi={E\bibinitperiod},
+         given={Ivar},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=TR}{%
+         family={Tèmam},
+         familyi={T\bibinitperiod},
+         given={Roger},
+         giveni={R\bibinitperiod},
       }}%
     }
-    \strng{namehash}{RRT1}
-    \strng{fullhash}{RRT1}
+    \list{publisher}{2}{%
+      {Society for Industrial}%
+      {Applied Mathematics}%
+    }
+    \strng{namehash}{EITR1}
+    \strng{fullhash}{EITR1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{labelalpha}{Roc70}
-    \field{title}{Convex Analysis}
-    \field{year}{1970}
+    \field{labelalpha}{ET19}
+    \verb{doi}
+    \verb 10.1137/1.9781611971088
+    \endverb
+    \field{series}{Classics in Applied Mathematics}
+    \field{title}{Convex Analysis and Variational Problems}
+    \field{volume}{28}
+    \list{location}{1}{%
+      {Philadelphia, PA}%
+    }
+    \field{year}{2019}
   \endentry
 
-  \entry{BB2000}{book}{}{}
-    \name{author}{1}{}{%
-      {{hash=BJDBY}{%
-         family={Benamou Jean-David;\bibnamedelima Brenier},
-         familyi={B\bibinitperiod\bibinitdelim J\bibinithyphendelim D\bibinitperiod\bibinitdelim B\bibinitperiod},
+  \entry{BB2000}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=JDB}{%
+         family={Jean-David},
+         familyi={J\bibinithyphendelim D\bibinitperiod},
+         given={Benamou},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=BY}{%
+         family={Brenier},
+         familyi={B\bibinitperiod},
          given={Yann},
          giveni={Y\bibinitperiod},
       }}%
     }
-    \strng{namehash}{BJDBY1}
-    \strng{fullhash}{BJDBY1}
+    \strng{namehash}{JDBBY1}
+    \strng{fullhash}{JDBBY1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{labelalpha}{BJDB00}
-    \field{title}{A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem}
+    \field{labelalpha}{JDB00}
+    \verb{doi}
+    \verb 10.1007/s002110050002
+    \endverb
+    \field{number}{3}
+    \field{pages}{375\bibrangedash 393}
+    \field{title}{A Computational Fluid Mechanics Solution to the Monge-Kantorovich Mass Transfer Problem}
+    \field{volume}{84}
+    \field{journaltitle}{Numerische Mathematik}
     \field{year}{2000}
   \endentry
 
@@ -98,22 +143,34 @@
          giveni={F\bibinitperiod},
       }}%
     }
+    \list{publisher}{1}{%
+      {Birkäuser}%
+    }
     \strng{namehash}{SF1}
     \strng{fullhash}{SF1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
     \field{labelalpha}{San15}
+    \field{series}{Progress in Nonlinear Differential Equations and Their Applications}
     \field{title}{Optimal Transport for Applied Mathematicians}
+    \field{volume}{87}
+    \list{location}{1}{%
+      {Cham}%
+    }
     \field{year}{2015}
   \endentry
 
-  \entry{AmbrosioSavare2007}{book}{}{}
-    \name{author}{1}{}{%
-      {{hash=AGLS}{%
+  \entry{AmbrosioSavare2007}{misc}{}{}
+    \name{author}{2}{}{%
+      {{hash=AL}{%
          family={Ambrosio},
          familyi={A\bibinitperiod},
-         suffix={Luigi;\bibnamedelima Savaré},
-         suffixi={L\bibinitperiod\bibinitdelim S\bibinitperiod},
+         given={Luigi},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=SG}{%
+         family={Savaré},
+         familyi={S\bibinitperiod},
          given={Giuseppe},
          giveni={G\bibinitperiod},
       }}%
@@ -122,28 +179,45 @@
     \strng{fullhash}{ALSG1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{labelalpha}{Amb07}
-    \field{title}{Gradient Flows}
+    \field{labelalpha}{AS07}
+    \field{note}{Lecture notes, version dated Match 14, 2007}
+    \field{title}{Gradient Flows of Probability Measures}
+    \verb{url}
+    \verb https://web.math.ucsb.edu/~kcraig/math/AmbrosioSavareLectureNotes.pdf
+    \endverb
     \field{year}{2007}
   \endentry
 
-  \entry{Osher}{book}{}{}
-    \name{author}{1}{}{%
-      {{hash=LPOSWY}{%
+  \entry{Osher}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=LW}{%
          family={Li},
          familyi={L\bibinitperiod},
-         suffix={Wuchen;\bibnamedelima Yin},
-         suffixi={W\bibinitperiod\bibinitdelim Y\bibinitperiod},
-         given={Penghang; Osher\bibnamedelima Stanley},
-         giveni={P\bibinitperiod\bibinitdelim O\bibinitperiod\bibinitdelim S\bibinitperiod},
+         given={Wuchen},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=YP}{%
+         family={Yin},
+         familyi={Y\bibinitperiod},
+         given={Penghang},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=OS}{%
+         family={Osher},
+         familyi={O\bibinitperiod},
+         given={Stanley},
+         giveni={S\bibinitperiod},
       }}%
     }
     \strng{namehash}{LWYPOS1}
     \strng{fullhash}{LWYPOS1}
     \field{labelnamesource}{author}
     \field{labeltitlesource}{title}
-    \field{labelalpha}{Li18}
+    \field{labelalpha}{LYO18}
+    \field{number}{3}
     \field{title}{Computations of Optimal Transport Distance with Fisher Information Regularization}
+    \field{volume}{75}
+    \field{journaltitle}{Journal of Scientific Computing}
     \field{year}{2018}
   \endentry
 \enddatalist

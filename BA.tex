@@ -8,10 +8,10 @@ right=55pt
 \usepackage[T1]{fontenc}
 \usepackage{amsmath, mathrsfs, amssymb, amsthm, graphicx, mathtools, hyperref} %
 \usepackage{algpseudocode, algorithm}
-\newtheorem{theorem}{Theorem} 
-\newtheorem{lemma}[theorem]{Lemma} 
-\newtheorem{corollary}[theorem]{Corollary} 
-\newtheorem{proposition}[theorem]{Proposition} 
+%\newtheorem{theorem}{Theorem} 
+%\newtheorem{lemma}[theorem]{Lemma} 
+%\newtheorem{corollary}[theorem]{Corollary} 
+%\newtheorem{proposition}[theorem]{Proposition} 
 \newcommand\infsup[2]{
 \inf_{\raisebox{-0.082cm}[\height][\depth]{$\scriptstyle #1$}}  \sup_{\raisebox{0cm}{$\scriptstyle #2$}}
 }
@@ -33,14 +33,14 @@ right=55pt
   backend=bibtex,
   sorting=none]{biblatex}
 \addbibresource{cite.bib}
-\theoremstyle{definition} 
-\newtheorem{definition}{Definition} 
+%\theoremstyle{definition} 
+%\newtheorem{definition}{Definition} 
 \newtheorem{example}{Example} 
 
 \theoremstyle{remark} 
 \newtheorem{remark}{Remark}
 
-\numberwithin{theorem}{subsection}
+%\numberwithin{theorem}{subsection}
 \usepackage[english]{babel}
 \usepackage{csquotes}
 \usepackage{microtype}
@@ -48,10 +48,95 @@ right=55pt
 
 \MakeOuterQuote{"}
 \setlength\parindent{0pt}
+\definecolor{jacobbrown}{HTML}{3F0D12}
+\definecolor{jacoborange}{HTML}{B14806}
+\definecolor{jacobteal}{HTML}{177E89}
+
+% ----------------------------------------
+%           Environment Defaults
+% ----------------------------------------
+
+\usepackage{keytheorems}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\tcbset{
+	enhanced,
+	breakable,
+	boxrule=0pt,
+	arc=0pt,
+	left=6pt,
+	right=6pt,
+	top=4pt,
+	bottom=4pt
+}
+
+\tcbset{
+	definition/.style={
+	colback=jacobteal!30,
+	colframe=jacobteal!30,
+	},
+	theorem/.style={
+	colback=jacoborange!30,
+	colframe=jacoborange!30,
+	},
+	lemma/.style={
+	colback=jacobbrown!30,
+	colframe=jacobbrown!30,
+	},
+	korollar/.style={
+	colback=jacobbrown!20,
+	colframe=jacobbrown!20,
+	},
+}
+
+\newkeytheoremstyle{environment}{
+	bodyfont=\normalfont,
+	headfont=\bfseries,
+	notefont=\bfseries,
+	notebraces={}{},
+	headpunct={},
+	noteseparator={\bf\space\textemdash\space},
+	break,
+	spaceabove=10pt,
+	spacebelow=10pt,
+}
+
+% ----------------------------------------
+%               Environments
+% ----------------------------------------	
+
+\newkeytheorem{definition}[
+	name=Definition,
+	style=environment,
+	parent=section,
+	tcolorbox-no-titlebar={definition},
+]
+
+\newkeytheorem{theorem}[
+	name=Theorem,
+	style=environment,
+	sibling=definition,
+	tcolorbox-no-titlebar={theorem},
+]
+
+\newkeytheorem{lemma}[
+	name=Lemma,
+	style=environment,
+	sibling=definition,
+	tcolorbox-no-titlebar={lemma},
+]
+
+\newkeytheorem{korollar}[
+	name=Korollar,
+	style=environment,
+	sibling=definition,
+	tcolorbox-no-titlebar={korollar},
+]
 
 \title{BA}
 \author{Jacob Thorwarth}
-\date{\Today}
+\date{\today}
 \begin{document}
 %\maketitle
 

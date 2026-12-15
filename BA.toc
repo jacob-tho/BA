@@ -3,24 +3,24 @@
 \contentsline {section}{\numberline {2}Mathematical Background}{3}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Foundations of Measure Theory}{3}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Foundations of Functional Analysis}{5}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Foundations of Convex Analysis and Variational Methods}{8}{subsection.2.3}%
-\contentsline {section}{\numberline {3}Optimal Transport Theory}{11}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Static Optimal Transport}{11}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Dynamical Optimal Transport}{13}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Equivalence of the Static and Dynamic Formulation}{16}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Numerical Analysis of the Saddle-Point Problem}{27}{subsection.3.4}%
-\contentsline {paragraph}{Step A: Update of $\varphi $.}{29}{section*.3}%
-\contentsline {paragraph}{Step B: Update of $q$.}{30}{section*.4}%
-\contentsline {paragraph}{Step C: Update of Lagrange-Multiplier.}{31}{section*.5}%
-\contentsline {section}{\numberline {4}Data Fitting Model}{32}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Model Definition}{32}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Algorithm}{39}{subsection.4.2}%
-\contentsline {paragraph}{Step 1: Update of $(\varphi _t, \vartheta _t)$}{39}{section*.6}%
-\contentsline {paragraph}{Step 1b: Update of $\lambda $}{40}{section*.7}%
-\contentsline {paragraph}{Step 2: Update of $(\rho _t^*, J_t^*, f_t^*, g^*)$}{40}{section*.8}%
-\contentsline {paragraph}{Step 2a: Update Outside the Measurement Curve}{40}{section*.9}%
-\contentsline {paragraph}{Step 2b: Update on the Measurement Curve}{41}{section*.10}%
-\contentsline {paragraph}{Step 3:Update $(\rho _t, J_t, f_t, g_t,\rho _0,\rho _1)$}{42}{section*.11}%
-\contentsline {section}{\numberline {5}Numerical Results}{44}{section.5}%
-\contentsline {section}{\numberline {6}On the Use of GenAI}{45}{section.6}%
-\contentsline {section}{Literature}{47}{section*.12}%
+\contentsline {subsection}{\numberline {2.3}Foundations of Convex Analysis and Variational Methods}{9}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Optimal Transport Theory}{13}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Static Optimal Transport}{13}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Dynamical Optimal Transport}{15}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Equivalence of the Static and Dynamic Formulation}{18}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Numerical Solution of the Saddle-Point Problem}{29}{subsection.3.4}%
+\contentsline {paragraph}{Step A: Update of $\varphi $.}{31}{section*.3}%
+\contentsline {paragraph}{Step B: Update of $q$.}{32}{section*.4}%
+\contentsline {paragraph}{Step C: Update of Lagrange multiplier.}{33}{section*.5}%
+\contentsline {section}{\numberline {4}Data Fitting Model}{34}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Model Definition}{34}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Algorithm}{40}{subsection.4.2}%
+\contentsline {paragraph}{Step 1: Update of $(\varphi _t, \vartheta _t)$}{40}{section*.6}%
+\contentsline {paragraph}{Step 1b: Update of $\lambda $}{41}{section*.7}%
+\contentsline {paragraph}{Step 2: Update of $(\rho _t^*, J_t^*, f_t^*, g_t^*)$}{41}{section*.8}%
+\contentsline {paragraph}{Step 2a: Update Outside the Measurement Curve}{41}{section*.9}%
+\contentsline {paragraph}{Step 2b: Update on the Measurement Curve}{42}{section*.10}%
+\contentsline {paragraph}{Step 3: Update of $(\rho _t, J_t, f_t, g_t,\rho _0,\rho _1)$}{43}{section*.11}%
+\contentsline {section}{\numberline {5}Numerical Results}{45}{section.5}%
+\contentsline {section}{\numberline {6}On the Use of GenAI}{46}{section.6}%
+\contentsline {section}{Literature}{48}{section*.12}%
